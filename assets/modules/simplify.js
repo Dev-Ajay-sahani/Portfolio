@@ -639,7 +639,7 @@ function simpHandleKey(e) {
     simpPick(map[k]);
     return true;
   }
-  if (simpState.answered && (e.key === 'Enter' || e.code === 'Space')) {
+  if (simpState.answered && e.key === 'Enter') {
     e.preventDefault();
     simpNext();
     return true;

@@ -1215,7 +1215,7 @@ function mcqHandleKey(e) {
     mcqPick(map[k]);
     return true;
   }
-  if (mcqState.answered && (e.key === 'Enter' || e.code === 'Space')) {
+  if (mcqState.answered && e.key === 'Enter') {
     e.preventDefault();
     mcqNext();
     return true;

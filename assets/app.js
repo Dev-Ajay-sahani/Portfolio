@@ -508,6 +508,36 @@ function initScratchCanvasSize() {
 }
 
 // ── Global Keyboard Shortcuts ──
+let lastSpacePress = 0;
+const DOUBLE_SPACE_MS = 320;
+
+function handleSpaceShortcut() {
+  const now = Date.now();
+  const isDouble = lastSpacePress > 0 && (now - lastSpacePress) <= DOUBLE_SPACE_MS;
+  if (isDouble) {
+    lastSpacePress = 0;
+    if (currentOp === 'tbl' && typeof tblReset === 'function') {
+      tblReset();
+      showToast('Tables reset');
+    } else if (currentOp === 'pp' && typeof ppReset === 'function') {
+      ppReset();
+      showToast('BODMAS reset');
+    } else {
+      swReset();
+      showToast('Stopwatch reset');
+    }
+    return;
+  }
+  lastSpacePress = now;
+  if (currentOp === 'tbl' && typeof tblToggle === 'function') {
+    tblToggle();
+  } else if (currentOp === 'pp' && typeof ppToggle === 'function') {
+    ppToggle();
+  } else {
+    swToggle();
+  }
+}
+
 function setupShortcuts() {
   document.addEventListener('keydown', (e) => {
     const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
@@ -562,8 +592,9 @@ function setupShortcuts() {
       else if (currentOp === 'simp') simpToggleAns();
       else if (currentOp === 'ved') vedicReveal();
     } else if (e.code === 'Space') {
-      if (currentOp === 'tbl') { e.preventDefault(); tblToggle(); }
-      else if (currentOp === 'pp') { e.preventDefault(); ppToggle(); }
+      e.preventDefault();
+      if (e.repeat) return;
+      handleSpaceShortcut();
     } else if (k === 'f') {
       openDrawer('refDrawer');
     } else if (k === 'n') {

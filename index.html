@@ -34,8 +34,8 @@
       <div class="sw-divider"></div>
       <div class="sw-group">
         <div class="sw-time" id="swDisplay">00:00.0</div>
-        <button class="sw-btn" id="swStartBtn" onclick="swToggle()">▶ Start</button>
-        <button class="sw-btn" onclick="swReset()" title="Reset">↺</button>
+        <button class="sw-btn" id="swStartBtn" onclick="swToggle()" title="Start / Stop (Space)">▶ Start</button>
+        <button class="sw-btn" onclick="swReset()" title="Reset (Double Space)">↺</button>
       </div>
     </div>
   </header>
@@ -343,9 +343,9 @@
         </div>
         <div class="toolbar-actions">
           <label class="tbl-label" style="display:flex;align-items:center;gap:5px">Timer (s): <input class="tbl-timer-input" id="tblTimerInput" type="number" value="3" min="0.5" max="30" step="0.5"></label>
-          <button class="tool-btn accent-tbl" id="tblStartBtn" onclick="tblToggle()">▶ Start</button>
+          <button class="tool-btn accent-tbl" id="tblStartBtn" onclick="tblToggle()" title="Start / Stop (Space)">▶ Start</button>
           <button class="tool-btn" onclick="tblNextNow()">⏭ Next</button>
-          <button class="tool-btn" onclick="tblReset()">↺ Reset</button>
+          <button class="tool-btn" onclick="tblReset()" title="Reset (Double Space)">↺ Reset</button>
         </div>
       </div>
       <div class="tbl-arena">
@@ -395,9 +395,9 @@
           </label>
           <input type="number" id="ppCustomSec" value="3" min="0.5" max="60" step="0.5" class="tbl-timer-input" style="width:54px;display:none" oninput="ppSetDiff(ppDiff)">
           <span class="tbl-label" id="ppCustomSecLabel" style="display:none">s</span>
-          <button class="tool-btn accent-pp" id="ppStartBtn" onclick="ppToggle()">▶ Start</button>
+          <button class="tool-btn accent-pp" id="ppStartBtn" onclick="ppToggle()" title="Start / Stop (Space)">▶ Start</button>
           <button class="tool-btn" onclick="ppNextNow()">⏭ Next</button>
-          <button class="tool-btn" onclick="ppReset()">↺ Reset</button>
+          <button class="tool-btn" onclick="ppReset()" title="Reset (Double Space)">↺ Reset</button>
         </div>
       </div>
       <div class="tbl-arena">
@@ -566,7 +566,8 @@
     <div class="kbd-list">
       <div class="kbd-row"><span>Refresh current set</span><kbd>R</kbd></div>
       <div class="kbd-row"><span>Show / Hide answers</span><kbd>A</kbd></div>
-      <div class="kbd-row"><span>Tables / BODMAS Pause</span><kbd>Space</kbd></div>
+      <div class="kbd-row"><span>Start / Stop timer</span><kbd>Space</kbd></div>
+      <div class="kbd-row"><span>Reset timer</span><span><kbd>Space</kbd> × 2</span></div>
       <div class="kbd-row"><span>% MCQ pick 1–4 / Simplify 1–5</span><span><kbd>1</kbd>–<kbd>5</kbd></span></div>
       <div class="kbd-row"><span>Next question (MCQ/Drill/Vedic)</span><kbd>Enter</kbd></div>
       <div class="kbd-row"><span>Challenge Review nav</span><span><kbd>←</kbd> <kbd>→</kbd></span></div>
