@@ -1,1144 +1,82 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Math Practice Suite</title>
+<title>Math∞Suite — Vedic Speed Math, Simplification &amp; Calculation Trainer</title>
+<meta name="description" content="Zero-scroll mental math & banking exam speed suite: Arithmetic, Roots, 16 Interactive Vedic Tricks, IBPS/SBI PO Simplification & Approximation, % Inc/Dec, 3–7 Successive Change, % ↔ Fraction MCQ.">
 <link rel="icon" type="image/png" href="https://play-lh.googleusercontent.com/ibG8ub7bf9Os3Y1Ro56JX2W2De9DDr169-lMkIxskiTctnlc__Rt_xcl6OGhBeSAfgfb=w256">
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root {
-  --bg: #0f0f14;
-  --panel: #16161f;
-  --card: #1e1e2a;
-  --border: #2a2a3d;
-  --border2: #333350;
-
-  --add: #00d4aa;
-  --add-dim: #00d4aa22;
-  --add-mid: #00d4aa55;
-
-  --sub: #ff6b6b;
-  --sub-dim: #ff6b6b22;
-  --sub-mid: #ff6b6b55;
-
-  --mul: #f9c74f;
-  --mul-dim: #f9c74f22;
-  --mul-mid: #f9c74f55;
-
-  --div: #a78bfa;
-  --div-dim: #a78bfa22;
-  --div-mid: #a78bfa55;
-
-  --sq: #fb923c;
-  --sq-dim: #fb923c22;
-  --sq-mid: #fb923c55;
-
-  --text: #e8e8f0;
-  --muted: #6666aa;
-  --muted2: #9999bb;
-
-  --green: #4ade80;
-  --red: #f87171;
-
-  --font-mono: 'Space Mono', monospace;
-  --font-ui: 'DM Sans', sans-serif;
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-html, body {
-  height: 100%;
-  overflow: hidden;
-  font-family: var(--font-ui);
-  background: var(--bg);
-  color: var(--text);
-}
-
-/* ══════════════════════════════════════
-   APP SHELL — fixed full-height layout
-══════════════════════════════════════ */
-.app {
-  display: grid;
-  grid-template-rows: 48px 44px 1fr;
-  height: 100vh;
-  overflow: hidden;
-}
-
-/* ══════════════════════════════════════
-   TOP BAR
-══════════════════════════════════════ */
-.topbar {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 0 24px;
-  background: #111118;
-  border-bottom: 1px solid #222234;
-  z-index: 50;
-  box-shadow: 0 1px 12px rgba(0,0,0,0.4);
-}
-
-.logo {
-  font-family: var(--font-mono);
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 3px;
-  color: #ffffff;
-  text-transform: uppercase;
-  flex-shrink: 0;
-}
-.logo span { color: var(--add); }
-
-.sw-group {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-left: auto;
-}
-
-.sw-time {
-  font-family: var(--font-mono);
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #ffffff;
-  min-width: 100px;
-  letter-spacing: 2px;
-  background: #1a1a28;
-  padding: 4px 14px;
-  border-radius: 8px;
-  border: 1px solid #2e2e48;
-  text-align: center;
-}
-.sw-time.run { color: var(--add); border-color: var(--add-mid); }
-
-.sw-btn {
-  font-family: var(--font-ui);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  border: 1.5px solid #2e2e48;
-  border-radius: 8px;
-  padding: 6px 14px;
-  background: #1a1a28;
-  color: #9999bb;
-  cursor: pointer;
-  transition: all 0.15s;
-  text-transform: uppercase;
-}
-.sw-btn:hover { color: #ffffff; border-color: #9999bb; background: #22223a; }
-.sw-btn.active { color: var(--add); border-color: var(--add); background: var(--add-dim); }
-
-/* ══════════════════════════════════════
-   OPERATION TABS
-══════════════════════════════════════ */
-.op-tabs {
-  display: flex;
-  background: #111118;
-  border-bottom: 1px solid #222234;
-  padding: 0 8px;
-  gap: 2px;
-  align-items: stretch;
-}
-
-.op-tab {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  color: #555577;
-  border: none;
-  border-bottom: 3px solid transparent;
-  background: transparent;
-  cursor: pointer;
-  transition: all 0.2s;
-  padding: 0 16px;
-}
-.op-tab:hover { color: #ffffff; background: #16161f; }
-.op-tab.add.active { color: var(--add); border-bottom-color: var(--add); background: #0a1f1a; }
-.op-tab.sub.active { color: var(--sub); border-bottom-color: var(--sub); background: #1f0d0d; }
-.op-tab.mul.active { color: var(--mul); border-bottom-color: var(--mul); background: #1f1a08; }
-.op-tab.div.active { color: var(--div); border-bottom-color: var(--div); background: #150f2a; }
-.op-tab.sq.active  { color: var(--sq);  border-bottom-color: var(--sq);  background: #1f1208; }
-.op-icon { font-size: 1.1rem; }
-
-/* ══════════════════════════════════════
-   OPERATION PANELS
-══════════════════════════════════════ */
-.op-panel {
-  display: none;
-  grid-template-columns: 220px 1fr;
-  grid-template-rows: 1fr;
-  height: 100%;
-  overflow: hidden;
-}
-.op-panel.active { display: grid; }
-/* Addition has no sidebar — full width */
-#op-add.active { display: flex; flex-direction: column; }
-#op-add.active > .content-area { flex: 1; overflow: hidden; }
-
-/* ══════════════════════════════════════
-   SIDEBAR — combination picker
-══════════════════════════════════════ */
-.sidebar {
-  background: #111118;
-  border-right: 1px solid #222234;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.sidebar-head {
-  padding: 14px 16px 10px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #555577;
-  border-bottom: 1px solid #222234;
-  flex-shrink: 0;
-}
-
-.combo-list {
-  flex: 1;
-  overflow-y: auto;
-  padding: 8px;
-  scrollbar-width: thin;
-  scrollbar-color: #2e2e48 transparent;
-}
-.combo-list::-webkit-scrollbar { width: 4px; }
-.combo-list::-webkit-scrollbar-thumb { background: #2e2e48; border-radius: 4px; }
-
-.combo-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
-  border-radius: 10px;
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition: all 0.15s;
-  margin-bottom: 2px;
-}
-.combo-item:hover { background: #1a1a28; border-color: #2e2e48; }
-.combo-item.active.add-c { background: #0a1f1a; border-color: var(--add-mid); }
-.combo-item.active.sub-c { background: #1f0d0d; border-color: var(--sub-mid); }
-.combo-item.active.mul-c { background: #1f1a08; border-color: var(--mul-mid); }
-.combo-item.active.div-c { background: #150f2a; border-color: var(--div-mid); }
-.combo-item.active.sq-c  { background: #1f1208; border-color: var(--sq-mid);  }
-
-.combo-badge {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 3px 7px;
-  border-radius: 5px;
-  flex-shrink: 0;
-  min-width: 52px;
-  text-align: center;
-}
-.add-c .combo-badge { color: var(--add); background: var(--add-dim); }
-.sub-c .combo-badge { color: var(--sub); background: var(--sub-dim); }
-.mul-c .combo-badge { color: var(--mul); background: var(--mul-dim); }
-.div-c .combo-badge { color: var(--div); background: var(--div-dim); }
-.sq-c  .combo-badge { color: var(--sq);  background: var(--sq-dim);  }
-
-.combo-label { font-size: 0.8rem; color: #9999bb; font-weight: 500; }
-.combo-item.active .combo-label { color: #ffffff; font-weight: 600; }
-
-.sq-section-hdr {
-  padding: 10px 10px 4px;
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--sq);
-  border-top: 1px solid #222234;
-  margin-top: 4px;
-}
-.sq-section-hdr:first-child { border-top: none; margin-top: 0; }
-
-/* ══════════════════════════════════════
-   CONTENT AREA
-══════════════════════════════════════ */
-.content-area {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background: #0f0f14;
-}
-
-.content-toolbar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 20px;
-  border-bottom: 1px solid #222234;
-  background: #111118;
-  flex-shrink: 0;
-}
-
-.toolbar-title {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #ffffff;
-  flex: 1;
-}
-.toolbar-sub {
-  font-size: 0.75rem;
-  color: #555577;
-  font-weight: 500;
-  margin-top: 2px;
-}
-
-.tool-btn {
-  font-family: var(--font-ui);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.3px;
-  text-transform: uppercase;
-  border-radius: 8px;
-  border: 1.5px solid #2e2e48;
-  padding: 7px 16px;
-  background: #1a1a28;
-  color: #9999bb;
-  cursor: pointer;
-  transition: all 0.15s;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-}
-.tool-btn:hover { color: #ffffff; border-color: #9999bb; background: #22223a; }
-.tool-btn:active { transform: scale(0.96); }
-.tool-btn.refresh { color: var(--add); border-color: var(--add-mid); }
-.tool-btn.refresh:hover { background: var(--add-dim); border-color: var(--add); }
-.tool-btn.ans-show { color: var(--mul); border-color: var(--mul-mid); }
-.tool-btn.ans-show:hover { background: var(--mul-dim); border-color: var(--mul); }
-.tool-btn.ans-hide { color: var(--green); border-color: #4ade8055; }
-.tool-btn.ans-hide:hover { background: #4ade8022; border-color: var(--green); }
-
-/* Score display */
-.score-pill {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  padding: 4px 10px;
-  border-radius: 20px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  color: var(--muted2);
-  flex-shrink: 0;
-}
-
-/* ══════════════════════════════════════
-   QUESTION GRID AREA
-══════════════════════════════════════ */
-.grid-area {
-  flex: 1;
-  overflow: hidden;
-  padding: 14px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-/* ADDITION specific — uses existing NxN grid style */
-.add-grid-wrap, .nxn-wrap {
-  flex: 1;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-/* ——————————————————
-   QUESTION CARDS LAYOUT
-—————————————————— */
-.q-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-content: flex-start;
-  overflow: hidden;
-  flex: 1;
-}
-
-.q-card {
-  background: #1a1a28;
-  border: 1.5px solid #2e2e48;
-  border-radius: 14px;
-  padding: 14px 18px 12px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0;
-  min-width: 150px;
-  flex: 1;
-  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-}
-.q-card:hover {
-  border-color: #44446a;
-  background: #1e1e30;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
-}
-.q-card.revealed {
-  border-color: var(--green);
-  background: #0d2016;
-  box-shadow: 0 2px 12px rgba(74,222,128,0.15);
-}
-
-/* Number on top — large, bright white */
-.q-num {
-  font-family: var(--font-mono);
-  font-size: 1.55rem;
-  font-weight: 700;
-  color: #ffffff;
-  letter-spacing: 1px;
-  line-height: 1.2;
-  width: 100%;
-  text-align: right;
-}
-
-/* Operator row — symbol + second number */
-.q-op-line {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  justify-content: flex-end;
-  padding-top: 6px;
-  margin-top: 4px;
-  border-top: 1px solid #2e2e48;
-}
-.q-op-sym {
-  font-family: var(--font-mono);
-  font-size: 1.2rem;
-  font-weight: 700;
-  flex-shrink: 0;
-}
-.q-op-sym.sub-sym { color: var(--sub); }
-.q-op-sym.mul-sym { color: var(--mul); }
-.q-op-sym.div-sym { color: var(--div); }
-
-.q-second {
-  font-family: var(--font-mono);
-  font-size: 1.55rem;
-  font-weight: 700;
-  color: #ffffff;
-  letter-spacing: 1px;
-}
-
-/* Answer line — clearly separated, never overlaps */
-.q-ans-line {
-  width: 100%;
-  border-top: 2.5px solid #2e2e48;
-  padding-top: 8px;
-  margin-top: 8px;
-  text-align: right;
-  font-family: var(--font-mono);
-  font-size: 1.4rem;
-  font-weight: 700;
-  min-height: 2.2rem;
-  line-height: 1.3;
-}
-.q-blank {
-  color: #3a3a5c;
-  letter-spacing: 6px;
-  font-size: 1rem;
-}
-.q-answer { color: var(--green); display: none; }
-.revealed .q-blank { display: none; }
-.revealed .q-answer { display: block; }
-.revealed .q-ans-line { border-top-color: #2a6640; }
-
-/* ══════════════════════════════════════
-   ADDITION PANEL — NxN grid tables
-══════════════════════════════════════ */
-.add-outer {
-  flex: 1;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-.add-table-scroll {
-  flex: 1;
-  overflow: auto;
-  scrollbar-width: thin;
-  scrollbar-color: #2e2e48 transparent;
-}
-.add-table-scroll::-webkit-scrollbar { width: 4px; height: 4px; }
-.add-table-scroll::-webkit-scrollbar-thumb { background: #2e2e48; border-radius: 4px; }
-
-/* In basic card mode, the q-grid sits directly inside add-table-wrap */
-.add-table-wrap .q-grid {
-  align-content: flex-start;
-  height: auto;
-}
-
-.add-tab-bar {
-  display: flex;
-  gap: 4px;
-  padding: 0 0 10px 0;
-  flex-wrap: wrap;
-  flex-shrink: 0;
-}
-
-.add-tab {
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 5px 12px;
-  border-radius: 7px;
-  border: 1.5px solid #2e2e48;
-  background: transparent;
-  color: #555577;
-  cursor: pointer;
-  transition: all 0.15s;
-  font-family: var(--font-mono);
-  letter-spacing: 0.5px;
-}
-.add-tab:hover { color: #ffffff; border-color: #9999bb; background: #1a1a28; }
-.add-tab.active { color: var(--add); border-color: var(--add); background: #0a1f1a; }
-
-.add-table-wrap table {
-  border-collapse: separate;
-  border-spacing: 4px;
-  width: 100%;
-  table-layout: fixed;
-}
-.add-table-wrap th {
-  background: #1a1a28;
-  color: var(--add);
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  padding: 8px 4px;
-  border-radius: 8px;
-  text-align: center;
-  min-width: 36px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-}
-.add-table-wrap td {
-  background: #1a1a28;
-  border: 1.5px solid #2e2e48;
-  border-radius: 8px;
-  padding: 8px 4px;
-  text-align: center;
-  font-family: var(--font-mono);
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #ffffff;
-  min-width: 36px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.add-table-wrap td.total-col {
-  background: #0a1f1a;
-  border-color: var(--add-mid);
-  color: var(--add);
-  font-weight: 700;
-}
-.add-table-wrap td.total-row {
-  background: #1f0d0d;
-  border-color: var(--sub-mid);
-  color: var(--sub);
-  font-weight: 700;
-}
-.add-table-wrap td.total-corner {
-  background: #1f1a08;
-  border-color: var(--mul-mid);
-  color: var(--mul);
-  font-weight: 700;
-}
-.ans-span { display: none; color: var(--green); font-weight: 700; }
-.blank-span { color: #3a3a5c; letter-spacing: 2px; font-size: 0.85rem; }
-.add-answers .ans-span { display: inline; }
-.add-answers .blank-span { display: none; }
-.add-answers td { border-color: #1a4030; background: #0d2016; color: var(--green); }
-.add-answers td.total-col { border-color: var(--add); background: #0a2820; }
-.add-answers th { color: #ffffff; }
-
-/* ══════════════════════════════════════
-   NO CONTENT PLACEHOLDER
-══════════════════════════════════════ */
-.empty-state {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  color: var(--muted);
-}
-.empty-icon { font-size: 3rem; opacity: 0.3; }
-.empty-text { font-size: 0.85rem; font-weight: 500; }
-
-/* ══════════════════════════════════════
-   TABLES TESTING
-══════════════════════════════════════ */
-:root {
-  --tbl: #38bdf8;
-  --tbl-dim: #38bdf822;
-  --tbl-mid: #38bdf855;
-  --chal: #e879f9;
-  --chal-dim: #e879f922;
-  --chal-mid: #e879f955;
-}
-.op-tab.tbl.active { color: var(--tbl); border-bottom-color: var(--tbl); background: #0a1820; }
-.op-tab.chal.active { color: var(--chal); border-bottom-color: var(--chal); background: #1a0a1e; }
-#op-tbl.active, #op-chal.active { display: flex; flex-direction: column; }
-#op-tbl.active > .content-area, #op-chal.active > .content-area { flex: 1; overflow: hidden; }
-
-.tbl-arena {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  padding: 24px;
-  overflow: hidden;
-}
-.tbl-question-box {
-  background: #1a1a28;
-  border: 2px solid #2e2e48;
-  border-radius: 24px;
-  padding: 32px 48px;
-  text-align: center;
-  min-width: 340px;
-  box-shadow: 0 8px 40px rgba(0,0,0,0.5);
-  transition: border-color 0.3s, transform 0.15s;
-  position: relative;
-  overflow: hidden;
-}
-.tbl-question-box.flash-in {
-  animation: tblFlashIn 0.25s ease-out;
-}
-@keyframes tblFlashIn {
-  from { opacity: 0; transform: scale(0.93); }
-  to   { opacity: 1; transform: scale(1); }
-}
-.tbl-q-text {
-  font-family: var(--font-mono);
-  font-size: 2.8rem;
-  font-weight: 700;
-  color: #ffffff;
-  letter-spacing: 2px;
-  margin-bottom: 6px;
-}
-.tbl-q-eq {
-  font-family: var(--font-mono);
-  font-size: 1.4rem;
-  color: #3a3a5c;
-  letter-spacing: 3px;
-}
-.tbl-ans-reveal {
-  font-family: var(--font-mono);
-  font-size: 2.2rem;
-  font-weight: 700;
-  color: var(--green);
-  display: none;
-}
-.tbl-question-box.show-ans .tbl-q-eq { display: none; }
-.tbl-question-box.show-ans .tbl-ans-reveal { display: block; }
-.tbl-progress-bar {
-  width: 340px;
-  height: 8px;
-  background: #2e2e48;
-  border-radius: 8px;
-  overflow: hidden;
-}
-.tbl-progress-fill {
-  height: 100%;
-  border-radius: 8px;
-  background: var(--tbl);
-  transition: width linear;
-}
-.tbl-progress-fill.danger { background: var(--sub); }
-.tbl-info-row {
-  display: flex;
-  gap: 16px;
-  align-items: center;
-}
-.tbl-count-badge {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  color: var(--muted2);
-  padding: 4px 12px;
-  background: #1e1e2a;
-  border: 1px solid #2e2e48;
-  border-radius: 10px;
-}
-.tbl-table-badge {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  color: var(--tbl);
-  padding: 4px 12px;
-  background: var(--tbl-dim);
-  border: 1px solid var(--tbl-mid);
-  border-radius: 10px;
-}
-.tbl-ctrl-row {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-.tbl-timer-input {
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  background: #1a1a28;
-  border: 1.5px solid #2e2e48;
-  border-radius: 8px;
-  color: var(--text);
-  padding: 6px 12px;
-  width: 80px;
-  text-align: center;
-}
-.tbl-timer-input:focus { outline: none; border-color: var(--tbl); }
-.tbl-label { font-size: 0.78rem; color: var(--muted2); }
-
-/* ══════════════════════════════════════
-   CHALLENGE MODE
-══════════════════════════════════════ */
-.chal-setup {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  overflow-y: auto;
-  padding: 24px 32px;
-  gap: 22px;
-  scrollbar-width: thin;
-  scrollbar-color: #2e2e48 transparent;
-}
-.chal-section-title {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 6px;
-}
-.chal-ops-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.chal-op-btn {
-  font-family: var(--font-ui);
-  font-size: 0.82rem;
-  font-weight: 700;
-  padding: 8px 18px;
-  border-radius: 10px;
-  border: 1.5px solid #2e2e48;
-  background: #1a1a28;
-  color: #9999bb;
-  cursor: pointer;
-  transition: all 0.15s;
-  letter-spacing: 0.3px;
-}
-.chal-op-btn:hover { color: #fff; border-color: #9999bb; }
-.chal-op-btn.active-add  { color: var(--add); border-color: var(--add); background: var(--add-dim); }
-.chal-op-btn.active-sub  { color: var(--sub); border-color: var(--sub); background: var(--sub-dim); }
-.chal-op-btn.active-mul  { color: var(--mul); border-color: var(--mul); background: var(--mul-dim); }
-.chal-op-btn.active-div  { color: var(--div); border-color: var(--div); background: var(--div-dim); }
-.chal-op-btn.active-sq   { color: var(--sq);  border-color: var(--sq);  background: var(--sq-dim);  }
-.chal-op-btn.active-tbl  { color: var(--tbl); border-color: var(--tbl); background: var(--tbl-dim); }
-.chal-op-btn.active-pp   { color: var(--chal);border-color: var(--chal);background: var(--chal-dim); }
-
-.chal-combo-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  max-height: 120px;
-  overflow-y: auto;
-  scrollbar-width: thin;
-}
-.chal-combo-btn {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 5px 11px;
-  border-radius: 7px;
-  border: 1.5px solid #2e2e48;
-  background: transparent;
-  color: #555577;
-  cursor: pointer;
-  transition: all 0.12s;
-}
-.chal-combo-btn:hover { color: #fff; border-color: #9999bb; }
-.chal-combo-btn.sel { color: var(--chal); border-color: var(--chal); background: var(--chal-dim); }
-
-.chal-diff-row {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.chal-diff-btn {
-  flex: 1;
-  min-width: 90px;
-  padding: 12px 16px;
-  border-radius: 12px;
-  border: 1.5px solid #2e2e48;
-  background: #1a1a28;
-  color: #9999bb;
-  cursor: pointer;
-  text-align: center;
-  transition: all 0.15s;
-  font-family: var(--font-ui);
-}
-.chal-diff-btn .diff-name { font-size: 0.9rem; font-weight: 700; }
-.chal-diff-btn .diff-time { font-size: 0.72rem; color: var(--muted); margin-top: 3px; font-family: var(--font-mono); }
-.chal-diff-btn:hover { border-color: #9999bb; color: #fff; }
-.chal-diff-btn.sel-easy   { border-color: var(--green); background: #0d2016; color: var(--green); }
-.chal-diff-btn.sel-easy .diff-time { color: var(--green); }
-.chal-diff-btn.sel-medium { border-color: var(--mul); background: #1f1a08; color: var(--mul); }
-.chal-diff-btn.sel-medium .diff-time { color: var(--mul); }
-.chal-diff-btn.sel-hard   { border-color: var(--sub); background: #1f0d0d; color: var(--sub); }
-.chal-diff-btn.sel-hard .diff-time { color: var(--sub); }
-.chal-diff-btn.sel-custom { border-color: var(--tbl); background: var(--tbl-dim); color: var(--tbl); }
-.chal-diff-btn.sel-custom .diff-time { color: var(--tbl); }
-
-.chal-custom-time {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 16px;
-  background: #14141e;
-  border-radius: 10px;
-  border: 1px solid #2e2e48;
-  display: none;
-}
-.chal-custom-time.show { display: flex; }
-.chal-time-inp {
-  font-family: var(--font-mono);
-  font-size: 1rem;
-  background: #1a1a28;
-  border: 1.5px solid #2e2e48;
-  border-radius: 8px;
-  color: var(--text);
-  padding: 6px 12px;
-  width: 90px;
-  text-align: center;
-}
-.chal-time-inp:focus { outline: none; border-color: var(--tbl); }
-.chal-start-btn {
-  align-self: flex-start;
-  font-family: var(--font-ui);
-  font-size: 1rem;
-  font-weight: 700;
-  padding: 13px 36px;
-  border-radius: 14px;
-  border: none;
-  background: linear-gradient(135deg, #e879f9, #a855f7);
-  color: #fff;
-  cursor: pointer;
-  letter-spacing: 0.5px;
-  box-shadow: 0 4px 24px #e879f940;
-  transition: all 0.18s;
-}
-.chal-start-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 32px #e879f955; }
-.chal-start-btn:active { transform: scale(0.97); }
-
-/* Challenge running screen */
-.chal-run {
-  flex: 1;
-  display: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  padding: 24px;
-}
-.chal-run.visible { display: flex; }
-.chal-hud {
-  display: flex;
-  gap: 16px;
-  align-items: center;
-}
-.chal-hud-pill {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  padding: 5px 14px;
-  border-radius: 10px;
-  background: #1e1e2a;
-  border: 1px solid #2e2e48;
-  color: var(--muted2);
-}
-.chal-hud-pill.accent { color: var(--chal); border-color: var(--chal-mid); background: var(--chal-dim); }
-.chal-q-box {
-  background: #1a1a28;
-  border: 2px solid #2e2e48;
-  border-radius: 24px;
-  padding: 32px 52px;
-  text-align: center;
-  min-width: 360px;
-  box-shadow: 0 8px 40px rgba(0,0,0,0.5);
-  transition: border-color 0.2s;
-}
-.chal-q-box.flash-in { animation: tblFlashIn 0.25s ease-out; }
-.chal-q-main {
-  font-family: var(--font-mono);
-  font-size: 2.6rem;
-  font-weight: 700;
-  color: #fff;
-  letter-spacing: 2px;
-  word-break: break-all;
-}
-.chal-q-blank {
-  font-family: var(--font-mono);
-  font-size: 1.4rem;
-  color: #3a3a5c;
-  letter-spacing: 4px;
-}
-.chal-timer-bar {
-  width: 360px;
-  height: 8px;
-  background: #2e2e48;
-  border-radius: 8px;
-  overflow: hidden;
-}
-.chal-timer-fill {
-  height: 100%;
-  border-radius: 8px;
-  background: var(--chal);
-  transition: width linear;
-}
-.chal-timer-fill.warn { background: var(--mul); }
-.chal-timer-fill.danger { background: var(--sub); }
-.chal-stop-btn {
-  font-family: var(--font-ui);
-  font-size: 0.8rem;
-  font-weight: 700;
-  padding: 8px 20px;
-  border-radius: 10px;
-  border: 1.5px solid #2e2e48;
-  background: #1a1a28;
-  color: #9999bb;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-.chal-stop-btn:hover { color: var(--sub); border-color: var(--sub); }
-
-/* Challenge review screen */
-.chal-review {
-  flex: 1;
-  display: none;
-  flex-direction: column;
-  overflow: hidden;
-}
-.chal-review.visible { display: flex; }
-.chal-review-header {
-  padding: 16px 24px;
-  border-bottom: 1px solid #222234;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: #111118;
-  flex-shrink: 0;
-}
-.chal-review-title { font-size: 1rem; font-weight: 700; color: #fff; flex: 1; }
-.chal-review-score {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  padding: 5px 14px;
-  border-radius: 10px;
-  background: var(--chal-dim);
-  border: 1px solid var(--chal-mid);
-  color: var(--chal);
-}
-.chal-review-body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
-}
-.chal-review-card {
-  background: #1a1a28;
-  border: 2px solid #2e2e48;
-  border-radius: 24px;
-  padding: 36px 56px;
-  text-align: center;
-  min-width: 360px;
-  box-shadow: 0 8px 40px rgba(0,0,0,0.5);
-}
-.chal-review-card.correct { border-color: var(--green); background: #0d2016; }
-.chal-rc-num {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--muted);
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 10px;
-}
-.chal-rc-q {
-  font-family: var(--font-mono);
-  font-size: 2.2rem;
-  font-weight: 700;
-  color: #fff;
-  margin-bottom: 10px;
-  word-break: break-all;
-}
-.chal-rc-ans {
-  font-family: var(--font-mono);
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--green);
-}
-.chal-rc-label { font-size: 0.72rem; color: var(--muted2); margin-top: 2px; }
-.chal-nav-row {
-  display: flex;
-  gap: 14px;
-  align-items: center;
-  margin-top: 18px;
-}
-.chal-nav-btn {
-  font-family: var(--font-ui);
-  font-size: 1.2rem;
-  font-weight: 700;
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  border: 1.5px solid #2e2e48;
-  background: #1a1a28;
-  color: #9999bb;
-  cursor: pointer;
-  transition: all 0.15s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.chal-nav-btn:hover { color: var(--chal); border-color: var(--chal); background: var(--chal-dim); }
-.chal-nav-btn:disabled { opacity: 0.3; cursor: default; }
-.chal-nav-btn:disabled:hover { color: #9999bb; border-color: #2e2e48; background: #1a1a28; }
-.chal-nav-pos {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  color: var(--muted2);
-  min-width: 60px;
-  text-align: center;
-}
-.chal-replay-btn {
-  font-family: var(--font-ui);
-  font-size: 0.82rem;
-  font-weight: 700;
-  padding: 9px 22px;
-  border-radius: 10px;
-  border: none;
-  background: linear-gradient(135deg, #e879f9, #a855f7);
-  color: #fff;
-  cursor: pointer;
-  transition: all 0.15s;
-  box-shadow: 0 2px 12px #e879f930;
-}
-.chal-replay-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 20px #e879f950; }
-
-/* ══════════════════════════════════════
-   SCROLLBAR GENERAL
-══════════════════════════════════════ */
-* { scrollbar-width: thin; scrollbar-color: var(--border2) transparent; }
-
-/* ══════════════════════════════════════
-   TABLE RANGE SELECTOR
-══════════════════════════════════════ */
-.tbl-range-row {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-.tbl-range-btn {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 5px 13px;
-  border-radius: 8px;
-  border: 1.5px solid #2e2e48;
-  background: transparent;
-  color: #555577;
-  cursor: pointer;
-  transition: all 0.15s;
-  letter-spacing: 0.5px;
-  white-space: nowrap;
-}
-.tbl-range-btn:hover { color: #fff; border-color: #9999bb; background: #1a1a28; }
-.tbl-range-btn.active { color: var(--tbl); border-color: var(--tbl); background: var(--tbl-dim); }
-.tbl-range-btn.pp-diff.active { color: var(--chal); border-color: var(--chal); background: var(--chal-dim); }
-.tbl-custom-range { display: none; gap: 6px; align-items: center; }
-.tbl-custom-range.show { display: flex; }
-
-/* ══════════════════════════════════════
-   POWER PLAY STANDALONE
-══════════════════════════════════════ */
-.op-tab.pp.active  { color: var(--chal); border-bottom-color: var(--chal); background: #1a0a1e; }
-#op-pp.active { display: flex; flex-direction: column; }
-#op-pp.active > .content-area { flex: 1; overflow: hidden; }
-.pp-q-text {
-  font-family: var(--font-mono);
-  font-size: 1.85rem;
-  font-weight: 700;
-  color: #fff;
-  letter-spacing: 1px;
-  margin-bottom: 6px;
-  word-break: break-word;
-  line-height: 1.3;
-}
-
-  /* Power Play custom timer toggle */
-  .pp-custom-toggle { display:inline-flex; align-items:center; cursor:pointer; }
-  .pp-toggle-track { width:36px; height:20px; background:var(--glass); border:1px solid var(--border); border-radius:999px; position:relative; transition:background .2s; }
-  .pp-custom-toggle input { display:none; }
-  .pp-custom-toggle input:checked + .pp-toggle-track { background:var(--accent); }
-  .pp-toggle-thumb { position:absolute; top:2px; left:2px; width:14px; height:14px; border-radius:50%; background:#fff; box-shadow:0 1px 4px #0006; transition:left .2s; }
-  .pp-custom-toggle input:checked + .pp-toggle-track .pp-toggle-thumb { left:18px; }
-</style>
+<link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
 <div class="app">
 
-  <!-- TOP BAR -->
+  <!-- ═══════════════ TOP BAR (46px) ═══════════════ -->
   <header class="topbar">
-    <div class="logo">Math<span>∞</span>Suite</div>
-    <div class="sw-group">
-      <div class="sw-time" id="swDisplay">00:00.0</div>
-      <button class="sw-btn" id="swStartBtn" onclick="swToggle()">▶ Start</button>
-      <button class="sw-btn" onclick="swReset()">↺ Reset</button>
+    <div class="brand">
+      <div class="logo">Math<span>∞</span>Suite</div>
+      <span class="logo-tag">Speed Pro</span>
+    </div>
+
+    <div class="session-stats" title="Session progress (click to reset)" onclick="resetSessionStats()">
+      <span class="stat-chip">Solved <span class="sv" id="statSolved">0</span></span>
+      <span class="stat-chip streak">🔥 <span class="sv" id="statStreak">0</span></span>
+      <span class="stat-chip acc">Acc <span class="sv" id="statAcc">—</span></span>
+    </div>
+
+    <div class="topbar-right">
+      <button class="icon-btn" onclick="openDrawer('refDrawer')" title="Formula &amp; % ↔ Fraction Reference (F)">📐 Tables</button>
+      <button class="icon-btn" onclick="openDrawer('scratchDrawer')" title="Rough Work Scratchpad (N)">📝 Scratch</button>
+      <button class="icon-btn only-icon" id="soundBtn" onclick="toggleSound()" title="Toggle Sound">🔊</button>
+      <button class="icon-btn only-icon" id="themeBtn" onclick="toggleTheme()" title="Toggle Theme">☀️</button>
+      <button class="icon-btn only-icon" onclick="openModal('kbdModal')" title="Shortcuts (?)">⌨️</button>
+      <div class="sw-divider"></div>
+      <div class="sw-group">
+        <div class="sw-time" id="swDisplay">00:00.0</div>
+        <button class="sw-btn" id="swStartBtn" onclick="swToggle()">▶ Start</button>
+        <button class="sw-btn" onclick="swReset()" title="Reset">↺</button>
+      </div>
     </div>
   </header>
 
-  <!-- OPERATION TABS -->
-  <nav class="op-tabs">
-    <button class="op-tab add active" onclick="switchOp('add')"><span class="op-icon">➕</span>Addition</button>
-    <button class="op-tab sub" onclick="switchOp('sub')"><span class="op-icon">➖</span>Subtraction</button>
-    <button class="op-tab mul" onclick="switchOp('mul')"><span class="op-icon">✖️</span>Multiplication</button>
-    <button class="op-tab div" onclick="switchOp('div')"><span class="op-icon">➗</span>Division</button>
-    <button class="op-tab sq"  onclick="switchOp('sq')"><span class="op-icon">🔢</span>Roots</button>
-    <button class="op-tab tbl" onclick="switchOp('tbl')"><span class="op-icon">📊</span>Tables</button>
-    <button class="op-tab chal" onclick="switchOp('chal')"><span class="op-icon">⚡</span>Challenge</button>
-    <button class="op-tab pp"   onclick="switchOp('pp')"><span class="op-icon">🎯</span>Power Play</button>
+  <!-- ═══════════════ 12-TAB NAV BAR (38px — Zero Clip) ═══════════════ -->
+  <nav class="op-tabs" aria-label="Practice sections">
+    <button class="op-tab add active" onclick="switchOp('add')"><span class="op-icon">➕</span>Add</button>
+    <button class="op-tab sub" onclick="switchOp('sub')"><span class="op-icon">➖</span>Sub</button>
+    <button class="op-tab mul" onclick="switchOp('mul')"><span class="op-icon">✖️</span>Mul</button>
+    <button class="op-tab div" onclick="switchOp('div')"><span class="op-icon">➗</span>Div</button>
+    <button class="op-tab sq"  onclick="switchOp('sq')"><span class="op-icon">√</span>Roots</button>
+    <div class="nav-sep"></div>
+    <button class="op-tab ved"  onclick="switchOp('ved')"><span class="op-icon">⚡</span>Vedic</button>
+    <button class="op-tab simp" onclick="switchOp('simp')"><span class="op-icon">🏦</span>Simplify</button>
+    <div class="nav-sep"></div>
+    <button class="op-tab pct" onclick="switchOp('pct')"><span class="op-icon">%</span>Percent</button>
+    <button class="op-tab mcq" onclick="switchOp('mcq')"><span class="op-icon">🎯</span>% MCQ</button>
+    <div class="nav-sep"></div>
+    <button class="op-tab tbl"  onclick="switchOp('tbl')"><span class="op-icon">📊</span>Tables</button>
+    <button class="op-tab pp"   onclick="switchOp('pp')"><span class="op-icon">🧩</span>BODMAS</button>
+    <button class="op-tab chal" onclick="switchOp('chal')"><span class="op-icon">🏆</span>Challenge</button>
   </nav>
 
-  <!-- ═══════════════ ADDITION PANEL ═══════════════ -->
-  <section class="op-panel active" id="op-add">
+  <!-- ═══════════════ ADDITION ═══════════════ -->
+  <section class="op-panel no-sidebar active" id="op-add">
     <div class="content-area">
       <div class="content-toolbar">
-        <div>
-          <div class="toolbar-title">Addition Grids</div>
-          <div class="toolbar-sub" id="add-toolbar-sub">Row header + Column header = ?</div>
+        <div class="toolbar-info">
+          <div class="toolbar-title">Addition Grids &amp; Cards</div>
+          <div class="toolbar-sub" id="add-toolbar-sub">2-digit addition cards · click any card to peek</div>
         </div>
-        <button class="tool-btn refresh" onclick="addRefresh()">↻ Refresh</button>
-        <button class="tool-btn ans-show" id="add-ans-btn" onclick="addToggleAns()">👁 Show Answers</button>
+        <div class="toolbar-actions">
+          <select class="tool-select" onchange="addSetCount(this.value)">
+            <option value="12">12 Cards</option>
+            <option value="15">15 Cards</option>
+            <option value="18" selected>18 Cards</option>
+          </select>
+          <button class="tool-btn" onclick="printWorksheet()">🖨 Print</button>
+          <button class="tool-btn refresh" onclick="addRefresh()">↻ Refresh</button>
+          <button class="tool-btn ans-show" id="add-ans-btn" onclick="addToggleAns()">👁 Show</button>
+        </div>
       </div>
       <div class="grid-area">
         <div class="add-outer">
@@ -1151,144 +89,277 @@ html, body {
     </div>
   </section>
 
-  <!-- ═══════════════ SUBTRACTION PANEL ═══════════════ -->
+  <!-- ═══════════════ SUBTRACTION ═══════════════ -->
   <section class="op-panel" id="op-sub">
     <aside class="sidebar">
-      <div class="sidebar-head">Digit Combinations</div>
-      <div class="combo-list" id="sub-combo-list"></div>
+      <div class="sidebar-head">Digit Combos</div>
+      <div class="combo-list dense" id="sub-combo-list"></div>
     </aside>
     <div class="content-area">
       <div class="content-toolbar">
-        <div>
+        <button class="mobile-sidebar-btn" onclick="toggleMobileSidebar('op-sub')">☰</button>
+        <div class="toolbar-info">
           <div class="toolbar-title" id="sub-toolbar-title">Subtraction</div>
           <div class="toolbar-sub" id="sub-toolbar-sub">Select a combination</div>
         </div>
-        <button class="tool-btn refresh" onclick="opRefresh('sub')">↻ Refresh</button>
-        <button class="tool-btn ans-show" id="sub-ans-btn" onclick="opToggleAns('sub')">👁 Show Answers</button>
+        <div class="toolbar-actions">
+          <select class="tool-select" onchange="opSetCount('sub', this.value)">
+            <option value="0" selected>Auto</option>
+            <option value="12">12</option>
+            <option value="15">15</option>
+            <option value="18">18</option>
+          </select>
+          <button class="tool-btn" onclick="printWorksheet()">🖨 Print</button>
+          <button class="tool-btn refresh" onclick="opRefresh('sub')">↻ Refresh</button>
+          <button class="tool-btn ans-show" id="sub-ans-btn" onclick="opToggleAns('sub')">👁 Show</button>
+        </div>
       </div>
       <div class="grid-area" id="sub-grid"></div>
     </div>
   </section>
 
-  <!-- ═══════════════ MULTIPLICATION PANEL ═══════════════ -->
+  <!-- ═══════════════ MULTIPLICATION ═══════════════ -->
   <section class="op-panel" id="op-mul">
     <aside class="sidebar">
-      <div class="sidebar-head">Digit Combinations</div>
-      <div class="combo-list" id="mul-combo-list"></div>
+      <div class="sidebar-head">Digit Combos</div>
+      <div class="combo-list dense" id="mul-combo-list"></div>
     </aside>
     <div class="content-area">
       <div class="content-toolbar">
-        <div>
+        <button class="mobile-sidebar-btn" onclick="toggleMobileSidebar('op-mul')">☰</button>
+        <div class="toolbar-info">
           <div class="toolbar-title" id="mul-toolbar-title">Multiplication</div>
           <div class="toolbar-sub" id="mul-toolbar-sub">Select a combination</div>
         </div>
-        <button class="tool-btn refresh" onclick="opRefresh('mul')">↻ Refresh</button>
-        <button class="tool-btn ans-show" id="mul-ans-btn" onclick="opToggleAns('mul')">👁 Show Answers</button>
+        <div class="toolbar-actions">
+          <select class="tool-select" onchange="opSetCount('mul', this.value)">
+            <option value="0" selected>Auto</option>
+            <option value="12">12</option>
+            <option value="15">15</option>
+            <option value="18">18</option>
+          </select>
+          <button class="tool-btn" onclick="printWorksheet()">🖨 Print</button>
+          <button class="tool-btn refresh" onclick="opRefresh('mul')">↻ Refresh</button>
+          <button class="tool-btn ans-show" id="mul-ans-btn" onclick="opToggleAns('mul')">👁 Show</button>
+        </div>
       </div>
       <div class="grid-area" id="mul-grid"></div>
     </div>
   </section>
 
-  <!-- ═══════════════ DIVISION PANEL ═══════════════ -->
+  <!-- ═══════════════ DIVISION ═══════════════ -->
   <section class="op-panel" id="op-div">
     <aside class="sidebar">
-      <div class="sidebar-head">Digit Combinations</div>
-      <div class="combo-list" id="div-combo-list"></div>
+      <div class="sidebar-head">Digit Combos</div>
+      <div class="combo-list dense" id="div-combo-list"></div>
     </aside>
     <div class="content-area">
       <div class="content-toolbar">
-        <div>
+        <button class="mobile-sidebar-btn" onclick="toggleMobileSidebar('op-div')">☰</button>
+        <div class="toolbar-info">
           <div class="toolbar-title" id="div-toolbar-title">Division</div>
           <div class="toolbar-sub" id="div-toolbar-sub">Select a combination</div>
         </div>
-        <button class="tool-btn refresh" onclick="opRefresh('div')">↻ Refresh</button>
-        <button class="tool-btn ans-show" id="div-ans-btn" onclick="opToggleAns('div')">👁 Show Answers</button>
+        <div class="toolbar-actions">
+          <select class="tool-select" onchange="opSetCount('div', this.value)">
+            <option value="0" selected>Auto</option>
+            <option value="12">12</option>
+            <option value="15">15</option>
+            <option value="18">18</option>
+          </select>
+          <button class="tool-btn" onclick="printWorksheet()">🖨 Print</button>
+          <button class="tool-btn refresh" onclick="opRefresh('div')">↻ Refresh</button>
+          <button class="tool-btn ans-show" id="div-ans-btn" onclick="opToggleAns('div')">👁 Show</button>
+        </div>
       </div>
       <div class="grid-area" id="div-grid"></div>
     </div>
   </section>
 
-  <!-- ═══════════════ ROOTS & POWERS PANEL ═══════════════ -->
+  <!-- ═══════════════ ROOTS & POWERS ═══════════════ -->
   <section class="op-panel" id="op-sq">
     <aside class="sidebar">
-      <div class="sidebar-head">Mode</div>
-      <div class="combo-list" id="sq-combo-list">
-
-        <!-- x² Squares -->
-        <div class="sq-section-hdr">x² — Squares</div>
-        <div class="combo-item sq-c active" data-sqmode="sq2"  onclick="sqSwitchMode('sq2')"><span class="combo-badge" style="color:var(--sq);background:var(--sq-dim)">2d²</span><span class="combo-label">2-digit square</span></div>
-        <div class="combo-item sq-c" data-sqmode="sq3" onclick="sqSwitchMode('sq3')"><span class="combo-badge" style="color:var(--sq);background:var(--sq-dim)">3d²</span><span class="combo-label">3-digit square</span></div>
-
-        <!-- x³ Cubes -->
-        <div class="sq-section-hdr" style="color:var(--mul)">x³ — Cubes</div>
-        <div class="combo-item sq-c" data-sqmode="cb2" onclick="sqSwitchMode('cb2')"><span class="combo-badge" style="color:var(--mul);background:var(--mul-dim)">2d³</span><span class="combo-label">2-digit cube</span></div>
-        <div class="combo-item sq-c" data-sqmode="cb3" onclick="sqSwitchMode('cb3')"><span class="combo-badge" style="color:var(--mul);background:var(--mul-dim)">3d³</span><span class="combo-label">3-digit cube</span></div>
-
-        <!-- √x Square Roots -->
-        <div class="sq-section-hdr" style="color:var(--add)">√x — Square Roots</div>
-        <div class="combo-item sq-c" data-sqmode="sqrt2" onclick="sqSwitchMode('sqrt2')"><span class="combo-badge" style="color:var(--add);background:var(--add-dim)">√2d</span><span class="combo-label">2-digit perfect sq</span></div>
-        <div class="combo-item sq-c" data-sqmode="sqrt3" onclick="sqSwitchMode('sqrt3')"><span class="combo-badge" style="color:var(--add);background:var(--add-dim)">√3d</span><span class="combo-label">3-digit perfect sq</span></div>
-        <div class="combo-item sq-c" data-sqmode="sqrt4" onclick="sqSwitchMode('sqrt4')"><span class="combo-badge" style="color:var(--add);background:var(--add-dim)">√4d</span><span class="combo-label">4-digit perfect sq</span></div>
-        <div class="combo-item sq-c" data-sqmode="sqrt5" onclick="sqSwitchMode('sqrt5')"><span class="combo-badge" style="color:var(--add);background:var(--add-dim)">√5d</span><span class="combo-label">5-digit perfect sq</span></div>
-        <div class="combo-item sq-c" data-sqmode="sqrt6" onclick="sqSwitchMode('sqrt6')"><span class="combo-badge" style="color:var(--add);background:var(--add-dim)">√6d</span><span class="combo-label">6-digit perfect sq</span></div>
-        <div class="combo-item sq-c" data-sqmode="sqrt7" onclick="sqSwitchMode('sqrt7')"><span class="combo-badge" style="color:var(--add);background:var(--add-dim)">√7d</span><span class="combo-label">7-digit perfect sq</span></div>
-        <div class="combo-item sq-c" data-sqmode="sqrt8" onclick="sqSwitchMode('sqrt8')"><span class="combo-badge" style="color:var(--add);background:var(--add-dim)">√8d</span><span class="combo-label">8-digit perfect sq</span></div>
-        <div class="combo-item sq-c" data-sqmode="sqrt9" onclick="sqSwitchMode('sqrt9')"><span class="combo-badge" style="color:var(--add);background:var(--add-dim)">√9d</span><span class="combo-label">9-digit perfect sq</span></div>
-
-        <!-- ∛x Cube Roots -->
-        <div class="sq-section-hdr" style="color:var(--div)">∛x — Cube Roots</div>
-        <div class="combo-item sq-c" data-sqmode="cbrt2" onclick="sqSwitchMode('cbrt2')"><span class="combo-badge" style="color:var(--div);background:var(--div-dim)">∛2d</span><span class="combo-label">2-digit perfect cube</span></div>
-        <div class="combo-item sq-c" data-sqmode="cbrt3" onclick="sqSwitchMode('cbrt3')"><span class="combo-badge" style="color:var(--div);background:var(--div-dim)">∛3d</span><span class="combo-label">3-digit perfect cube</span></div>
-        <div class="combo-item sq-c" data-sqmode="cbrt4" onclick="sqSwitchMode('cbrt4')"><span class="combo-badge" style="color:var(--div);background:var(--div-dim)">∛4d</span><span class="combo-label">4-digit perfect cube</span></div>
-        <div class="combo-item sq-c" data-sqmode="cbrt5" onclick="sqSwitchMode('cbrt5')"><span class="combo-badge" style="color:var(--div);background:var(--div-dim)">∛5d</span><span class="combo-label">5-digit perfect cube</span></div>
-        <div class="combo-item sq-c" data-sqmode="cbrt6" onclick="sqSwitchMode('cbrt6')"><span class="combo-badge" style="color:var(--div);background:var(--div-dim)">∛6d</span><span class="combo-label">6-digit perfect cube</span></div>
-        <div class="combo-item sq-c" data-sqmode="cbrt7" onclick="sqSwitchMode('cbrt7')"><span class="combo-badge" style="color:var(--div);background:var(--div-dim)">∛7d</span><span class="combo-label">7-digit perfect cube</span></div>
-        <div class="combo-item sq-c" data-sqmode="cbrt8" onclick="sqSwitchMode('cbrt8')"><span class="combo-badge" style="color:var(--div);background:var(--div-dim)">∛8d</span><span class="combo-label">8-digit perfect cube</span></div>
-        <div class="combo-item sq-c" data-sqmode="cbrt9" onclick="sqSwitchMode('cbrt9')"><span class="combo-badge" style="color:var(--div);background:var(--div-dim)">∛9d</span><span class="combo-label">9-digit perfect cube</span></div>
-
+      <div class="sidebar-head">Squares &amp; Roots</div>
+      <div class="combo-list dense" id="sq-combo-list">
+        <div class="sq-section-hdr">x² Squares</div>
+        <div class="combo-item sq-c active" data-sqmode="sq2" onclick="sqSwitchMode('sq2')"><span class="combo-badge" style="color:var(--sq);background:var(--sq-dim)">2d²</span></div>
+        <div class="combo-item sq-c" data-sqmode="sq3" onclick="sqSwitchMode('sq3')"><span class="combo-badge" style="color:var(--sq);background:var(--sq-dim)">3d²</span></div>
+        <div class="sq-section-hdr" style="color:var(--mul)">x³ Cubes</div>
+        <div class="combo-item sq-c" data-sqmode="cb2" onclick="sqSwitchMode('cb2')"><span class="combo-badge" style="color:var(--mul);background:var(--mul-dim)">2d³</span></div>
+        <div class="combo-item sq-c" data-sqmode="cb3" onclick="sqSwitchMode('cb3')"><span class="combo-badge" style="color:var(--mul);background:var(--mul-dim)">3d³</span></div>
+        <div class="sq-section-hdr" style="color:var(--add)">√x Square Roots</div>
+        <div class="combo-item sq-c" data-sqmode="sqrt2" onclick="sqSwitchMode('sqrt2')"><span class="combo-badge" style="color:var(--add);background:var(--add-dim)">√2d</span></div>
+        <div class="combo-item sq-c" data-sqmode="sqrt3" onclick="sqSwitchMode('sqrt3')"><span class="combo-badge" style="color:var(--add);background:var(--add-dim)">√3d</span></div>
+        <div class="combo-item sq-c" data-sqmode="sqrt4" onclick="sqSwitchMode('sqrt4')"><span class="combo-badge" style="color:var(--add);background:var(--add-dim)">√4d</span></div>
+        <div class="combo-item sq-c" data-sqmode="sqrt5" onclick="sqSwitchMode('sqrt5')"><span class="combo-badge" style="color:var(--add);background:var(--add-dim)">√5d</span></div>
+        <div class="combo-item sq-c" data-sqmode="sqrt6" onclick="sqSwitchMode('sqrt6')"><span class="combo-badge" style="color:var(--add);background:var(--add-dim)">√6d</span></div>
+        <div class="combo-item sq-c" data-sqmode="sqrt7" onclick="sqSwitchMode('sqrt7')"><span class="combo-badge" style="color:var(--add);background:var(--add-dim)">√7d</span></div>
+        <div class="combo-item sq-c" data-sqmode="sqrt8" onclick="sqSwitchMode('sqrt8')"><span class="combo-badge" style="color:var(--add);background:var(--add-dim)">√8d</span></div>
+        <div class="combo-item sq-c" data-sqmode="sqrt9" onclick="sqSwitchMode('sqrt9')"><span class="combo-badge" style="color:var(--add);background:var(--add-dim)">√9d</span></div>
+        <div class="sq-section-hdr" style="color:var(--div)">∛x Cube Roots</div>
+        <div class="combo-item sq-c" data-sqmode="cbrt2" onclick="sqSwitchMode('cbrt2')"><span class="combo-badge" style="color:var(--div);background:var(--div-dim)">∛2d</span></div>
+        <div class="combo-item sq-c" data-sqmode="cbrt3" onclick="sqSwitchMode('cbrt3')"><span class="combo-badge" style="color:var(--div);background:var(--div-dim)">∛3d</span></div>
+        <div class="combo-item sq-c" data-sqmode="cbrt4" onclick="sqSwitchMode('cbrt4')"><span class="combo-badge" style="color:var(--div);background:var(--div-dim)">∛4d</span></div>
+        <div class="combo-item sq-c" data-sqmode="cbrt5" onclick="sqSwitchMode('cbrt5')"><span class="combo-badge" style="color:var(--div);background:var(--div-dim)">∛5d</span></div>
+        <div class="combo-item sq-c" data-sqmode="cbrt6" onclick="sqSwitchMode('cbrt6')"><span class="combo-badge" style="color:var(--div);background:var(--div-dim)">∛6d</span></div>
+        <div class="combo-item sq-c" data-sqmode="cbrt7" onclick="sqSwitchMode('cbrt7')"><span class="combo-badge" style="color:var(--div);background:var(--div-dim)">∛7d</span></div>
+        <div class="combo-item sq-c" data-sqmode="cbrt8" onclick="sqSwitchMode('cbrt8')"><span class="combo-badge" style="color:var(--div);background:var(--div-dim)">∛8d</span></div>
+        <div class="combo-item sq-c" data-sqmode="cbrt9" onclick="sqSwitchMode('cbrt9')"><span class="combo-badge" style="color:var(--div);background:var(--div-dim)">∛9d</span></div>
       </div>
     </aside>
     <div class="content-area">
       <div class="content-toolbar">
-        <div>
-          <div class="toolbar-title" id="sq-toolbar-title">2-digit Square</div>
-          <div class="toolbar-sub" id="sq-toolbar-sub">Find n² for each number</div>
+        <button class="mobile-sidebar-btn" onclick="toggleMobileSidebar('op-sq')">☰</button>
+        <div class="toolbar-info">
+          <div class="toolbar-title" id="sq-toolbar-title">2-digit Squares</div>
+          <div class="toolbar-sub" id="sq-toolbar-sub">Find n² for each 2-digit number</div>
         </div>
-        <button class="tool-btn refresh" onclick="sqRefresh()" style="color:var(--sq);border-color:var(--sq-mid)">↻ Refresh</button>
-        <button class="tool-btn ans-show" id="sq-ans-btn" onclick="sqToggleAns()">👁 Show Answers</button>
+        <div class="toolbar-actions">
+          <button class="tool-btn" onclick="printWorksheet()">🖨 Print</button>
+          <button class="tool-btn refresh" onclick="sqRefresh()">↻ Refresh</button>
+          <button class="tool-btn ans-show" id="sq-ans-btn" onclick="sqToggleAns()">👁 Show</button>
+        </div>
       </div>
       <div class="grid-area" id="sq-grid"></div>
     </div>
   </section>
 
-  <!-- ═══════════════ TABLES TESTING PANEL ═══════════════ -->
-  <section class="op-panel" id="op-tbl">
+  <!-- ═══════════════ VEDIC & SPEED TRICKS HUB (NEW!) ═══════════════ -->
+  <section class="op-panel" id="op-ved">
+    <aside class="sidebar">
+      <div class="sidebar-head">16 Speed Tricks</div>
+      <div class="combo-list dense" id="vedic-list"></div>
+    </aside>
     <div class="content-area">
       <div class="content-toolbar">
-        <div>
-          <div class="toolbar-title">Tables Testing</div>
-          <div class="toolbar-sub" id="tbl-toolbar-sub">Random tables 1–50 · Auto-advance</div>
+        <button class="mobile-sidebar-btn" onclick="toggleMobileSidebar('op-ved')">☰ Tricks</button>
+        <div class="toolbar-info">
+          <div class="toolbar-title" id="vedic-toolbar-title">⚡ Vedic &amp; Advanced Speed Tricks</div>
+          <div class="toolbar-sub" id="vedic-toolbar-sub">Select any trick on the left to study &amp; drill live</div>
         </div>
-        <label class="tbl-label" style="display:flex;align-items:center;gap:8px">
-          Timer (s):
-          <input class="tbl-timer-input" id="tblTimerInput" type="number" value="3" min="1" max="30" step="0.5">
-        </label>
-        <button class="tool-btn" id="tblStartBtn" onclick="tblToggle()" style="color:var(--tbl);border-color:var(--tbl-mid)">▶ Start</button>
-        <button class="tool-btn" onclick="tblReset()" style="color:var(--muted2)">↺ Reset</button>
+        <div class="toolbar-actions">
+          <button class="tool-btn accent-ved" onclick="vedicNextDrill(true)">↻ New Example</button>
+        </div>
+      </div>
+      <div class="vedic-stage" id="vedicStage"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ BANKING SIMPLIFICATION & APPROX (NEW!) ═══════════════ -->
+  <section class="op-panel" id="op-simp">
+    <aside class="sidebar">
+      <div class="sidebar-head">Banking Exam Types</div>
+      <div class="combo-list" id="simp-list">
+        <div class="sq-section-hdr" style="color:var(--simp)">IBPS / SBI / RRB</div>
+        <div class="combo-item simp-c active" data-simptype="mixed" onclick="simpSwitchType('mixed')"><span class="combo-badge">MIX</span><span class="combo-label">Mixed Exam Set</span></div>
+        <div class="combo-item simp-c" data-simptype="bodmas" onclick="simpSwitchType('bodmas')"><span class="combo-badge">BOD%</span><span class="combo-label">BODMAS + %</span></div>
+        <div class="combo-item simp-c" data-simptype="missing" onclick="simpSwitchType('missing')"><span class="combo-badge">?=</span><span class="combo-label">Missing Value (?)</span></div>
+        <div class="combo-item simp-c" data-simptype="roots" onclick="simpSwitchType('roots')"><span class="combo-badge">√xⁿ</span><span class="combo-label">Roots &amp; Powers</span></div>
+        <div class="combo-item simp-c" data-simptype="frac" onclick="simpSwitchType('frac')"><span class="combo-badge">a/b</span><span class="combo-label">Fractions &amp; Mixed</span></div>
+        <div class="combo-item simp-c" data-simptype="approx" onclick="simpSwitchType('approx')"><span class="combo-badge">≈</span><span class="combo-label">Approximation</span></div>
+      </div>
+    </aside>
+    <div class="content-area">
+      <div class="content-toolbar">
+        <button class="mobile-sidebar-btn" onclick="toggleMobileSidebar('op-simp')">☰ Types</button>
+        <div class="toolbar-info">
+          <div class="toolbar-title" id="simp-toolbar-title">🏦 Simplification — Mixed Banking Set</div>
+          <div class="toolbar-sub" id="simp-toolbar-sub">5-option Banking Prelims format (A–E) · 20s target per Q</div>
+        </div>
+        <div class="toolbar-actions">
+          <button class="tool-btn accent-simp" onclick="simpRefresh()">↻ New</button>
+          <button class="tool-btn ans-show hidden" id="simp-ans-btn" onclick="simpToggleAns()">👁 Show</button>
+        </div>
+      </div>
+      <div class="control-strip" id="simpControlStrip"></div>
+      <div class="mcq-arena" id="simp-area"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ PERCENTAGES HUB ═══════════════ -->
+  <section class="op-panel" id="op-pct">
+    <aside class="sidebar">
+      <div class="sidebar-head">Percentage Drills</div>
+      <div class="combo-list" id="pct-combo-list">
+        <div class="sq-section-hdr" style="color:var(--pct)">Core Practice</div>
+        <div class="combo-item pct-c active" data-pctmode="succ" onclick="pctSwitchMode('succ')"><span class="combo-badge">3–7×</span><span class="combo-label">Successive (3–7)</span></div>
+        <div class="combo-item pct-c" data-pctmode="incdec" onclick="pctSwitchMode('incdec')"><span class="combo-badge">±%</span><span class="combo-label">% Inc / Dec</span></div>
+        <div class="combo-item pct-c" data-pctmode="of" onclick="pctSwitchMode('of')"><span class="combo-badge">% of</span><span class="combo-label">% of Number</span></div>
+        <div class="combo-item pct-c" data-pctmode="chg" onclick="pctSwitchMode('chg')"><span class="combo-badge">Δ%</span><span class="combo-label">Find % Change</span></div>
+        <div class="sq-section-hdr" style="color:var(--mcq)">Study &amp; Quiz</div>
+        <div class="combo-item pct-c" data-pctmode="ref" onclick="pctSwitchMode('ref')"><span class="combo-badge">1/n</span><span class="combo-label">% ↔ Frac Chart</span></div>
+        <div class="combo-item pct-c" onclick="switchOp('mcq')"><span class="combo-badge" style="color:var(--mcq);background:var(--mcq-dim)">MCQ</span><span class="combo-label">% ↔ Frac Quiz →</span></div>
+      </div>
+    </aside>
+    <div class="content-area">
+      <div class="content-toolbar">
+        <button class="mobile-sidebar-btn" onclick="toggleMobileSidebar('op-pct')">☰</button>
+        <div class="toolbar-info">
+          <div class="toolbar-title" id="pct-toolbar-title">Successive % Change (3–7 Steps)</div>
+          <div class="toolbar-sub" id="pct-toolbar-sub">Chain 3 to 7 changes · Ratio Method breakdown</div>
+        </div>
+        <div class="toolbar-actions">
+          <select class="tool-select" id="pct-count-select" onchange="pctSetOpt('count', parseInt(this.value,10))">
+            <option value="6" selected>6 / Set</option>
+            <option value="12">12 (2 Pgs)</option>
+            <option value="18">18 (3 Pgs)</option>
+            <option value="24">24 (4 Pgs)</option>
+          </select>
+          <button class="tool-btn" onclick="printWorksheet()">🖨 Print</button>
+          <button class="tool-btn accent-pct" id="pct-refresh-btn" onclick="pctRefresh()">↻ Refresh</button>
+          <button class="tool-btn ans-show" id="pct-ans-btn" onclick="pctToggleAns()">👁 Show</button>
+        </div>
+      </div>
+      <div class="control-strip" id="pctControlStrip"></div>
+      <div class="grid-area" id="pct-area"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ % ↔ FRACTION MCQ ═══════════════ -->
+  <section class="op-panel no-sidebar" id="op-mcq">
+    <div class="content-area">
+      <div class="content-toolbar">
+        <div class="toolbar-info">
+          <div class="toolbar-title">🎯 Percentage ↔ Fraction MCQ Quiz</div>
+          <div class="toolbar-sub">Smart distractors · decimal &amp; mixed fractions · sprint &amp; weak-pair retry</div>
+        </div>
+        <div class="toolbar-actions">
+          <button class="tool-btn" onclick="openDrawer('refDrawer')">📐 Study Table</button>
+          <button class="tool-btn accent-mcq" onclick="mcqRestartSprint()">↺ Restart</button>
+        </div>
+      </div>
+      <div class="control-strip" id="mcqControlStrip"></div>
+      <div class="mcq-arena" id="mcq-arena"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ TABLES TESTING ═══════════════ -->
+  <section class="op-panel no-sidebar" id="op-tbl">
+    <div class="content-area">
+      <div class="content-toolbar">
+        <div class="toolbar-info">
+          <div class="toolbar-title">Tables Testing</div>
+          <div class="toolbar-sub" id="tbl-toolbar-sub">Random tables 1 – 50 · Auto-advance</div>
+        </div>
+        <div class="toolbar-actions">
+          <label class="tbl-label" style="display:flex;align-items:center;gap:5px">Timer (s): <input class="tbl-timer-input" id="tblTimerInput" type="number" value="3" min="0.5" max="30" step="0.5"></label>
+          <button class="tool-btn accent-tbl" id="tblStartBtn" onclick="tblToggle()">▶ Start</button>
+          <button class="tool-btn" onclick="tblNextNow()">⏭ Next</button>
+          <button class="tool-btn" onclick="tblReset()">↺ Reset</button>
+        </div>
       </div>
       <div class="tbl-arena">
-        <!-- Range Selector -->
         <div class="tbl-range-row">
-          <span class="tbl-label">Table range:</span>
-          <button class="tbl-range-btn" data-range="1-10" onclick="tblSetRange('1-10')">1 – 10</button>
-          <button class="tbl-range-btn" data-range="1-20" onclick="tblSetRange('1-20')">1 – 20</button>
-          <button class="tbl-range-btn" data-range="1-30" onclick="tblSetRange('1-30')">1 – 30</button>
-          <button class="tbl-range-btn active" data-range="1-50" onclick="tblSetRange('1-50')">1 – 50</button>
+          <span class="tbl-label">Range:</span>
+          <button class="tbl-range-btn" data-range="1-10" onclick="tblSetRange('1-10')">1–10</button>
+          <button class="tbl-range-btn" data-range="1-20" onclick="tblSetRange('1-20')">1–20</button>
+          <button class="tbl-range-btn" data-range="1-30" onclick="tblSetRange('1-30')">1–30</button>
+          <button class="tbl-range-btn active" data-range="1-50" onclick="tblSetRange('1-50')">1–50</button>
           <button class="tbl-range-btn" data-range="custom" onclick="tblSetRange('custom')">⚙ Custom</button>
           <span class="tbl-custom-range" id="tblCustomRange">
-            <input type="number" id="tblRangeMin" value="1" min="1" max="200" class="tbl-timer-input" style="width:60px" placeholder="Min" oninput="tblSyncCustom()">
-            <span style="color:var(--muted2);font-family:var(--font-mono)">–</span>
-            <input type="number" id="tblRangeMax" value="50" min="1" max="200" class="tbl-timer-input" style="width:60px" placeholder="Max" oninput="tblSyncCustom()">
+            <input type="number" id="tblRangeMin" value="1" min="1" max="200" class="tbl-timer-input" oninput="tblSyncCustom()">
+            <span class="mono" style="color:var(--muted2)">–</span>
+            <input type="number" id="tblRangeMax" value="50" min="1" max="200" class="tbl-timer-input" oninput="tblSyncCustom()">
           </span>
         </div>
         <div class="tbl-info-row">
@@ -1301,77 +372,111 @@ html, body {
           <div class="tbl-q-eq" id="tblQEq">— = ?</div>
           <div class="tbl-ans-reveal" id="tblAnsReveal">–</div>
         </div>
-        <div class="tbl-progress-bar">
-          <div class="tbl-progress-fill" id="tblProgressFill" style="width:100%"></div>
-        </div>
+        <div class="tbl-progress-bar"><div class="tbl-progress-fill" id="tblProgressFill" style="width:100%"></div></div>
       </div>
     </div>
   </section>
 
-  <!-- ═══════════════ CHALLENGE MODE PANEL ═══════════════ -->
-  <section class="op-panel" id="op-chal">
+  <!-- ═══════════════ POWER PLAY (BODMAS) ═══════════════ -->
+  <section class="op-panel no-sidebar" id="op-pp">
     <div class="content-area">
       <div class="content-toolbar">
-        <div>
-          <div class="toolbar-title">⚡ Challenge Mode</div>
-          <div class="toolbar-sub" id="chalToolbarSub">30 questions · timed · end review</div>
+        <div class="toolbar-info">
+          <div class="toolbar-title">🧩 Power Play (BODMAS)</div>
+          <div class="toolbar-sub" id="ppToolbarSub">BODMAS mixed ops · 🟢 Easy · 4.5s / Q</div>
+        </div>
+        <div class="toolbar-actions">
+          <button class="tbl-range-btn pp-diff active" data-diff="easy" onclick="ppSetDiff('easy')">🟢 Easy</button>
+          <button class="tbl-range-btn pp-diff" data-diff="medium" onclick="ppSetDiff('medium')">🟡 Med</button>
+          <button class="tbl-range-btn pp-diff" data-diff="hard" onclick="ppSetDiff('hard')">🔴 Hard</button>
+          <label class="pp-custom-toggle" title="Custom timer">
+            <input type="checkbox" id="ppUseCustomTime" onchange="ppToggleCustomTime()">
+            <span class="pp-toggle-track"><span class="pp-toggle-thumb"></span></span>
+          </label>
+          <input type="number" id="ppCustomSec" value="3" min="0.5" max="60" step="0.5" class="tbl-timer-input" style="width:54px;display:none" oninput="ppSetDiff(ppDiff)">
+          <span class="tbl-label" id="ppCustomSecLabel" style="display:none">s</span>
+          <button class="tool-btn accent-pp" id="ppStartBtn" onclick="ppToggle()">▶ Start</button>
+          <button class="tool-btn" onclick="ppNextNow()">⏭ Next</button>
+          <button class="tool-btn" onclick="ppReset()">↺ Reset</button>
+        </div>
+      </div>
+      <div class="tbl-arena">
+        <div class="tbl-info-row">
+          <span class="tbl-count-badge" id="ppCountBadge">Q 0</span>
+          <span class="tbl-table-badge" id="ppDiffBadge" style="color:var(--pp);background:var(--pp-dim);border-color:var(--pp-mid)">🟢 Easy · 4.5s / Q</span>
+        </div>
+        <div class="tbl-question-box" id="ppQBox" style="min-width:min(480px,92vw);border-color:var(--pp-mid)">
+          <div class="pp-q-text" id="ppQText">Press Start</div>
+          <div class="tbl-q-eq" id="ppQEq">= ?</div>
+          <div class="tbl-ans-reveal" id="ppAnsReveal" style="color:var(--pp)">–</div>
+        </div>
+        <div class="tbl-progress-bar"><div class="tbl-progress-fill" id="ppProgressFill" style="width:100%;background:var(--pp)"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ CHALLENGE MODE (2-COL ZERO-SCROLL) ═══════════════ -->
+  <section class="op-panel no-sidebar" id="op-chal">
+    <div class="content-area">
+      <div class="content-toolbar">
+        <div class="toolbar-info">
+          <div class="toolbar-title">🏆 Challenge Mode</div>
+          <div class="toolbar-sub" id="chalToolbarSub">Timed sprint · all 11 modules · self-graded review</div>
         </div>
       </div>
 
-      <!-- SETUP SCREEN -->
       <div class="chal-setup" id="chalSetup">
-        <!-- Section pick -->
-        <div>
-          <div class="chal-section-title">1 · Choose Section</div>
-          <div class="chal-ops-row" id="chalOpsRow">
-            <button class="chal-op-btn" data-op="add" onclick="chalPickOp('add')">➕ Addition</button>
-            <button class="chal-op-btn" data-op="sub" onclick="chalPickOp('sub')">➖ Subtraction</button>
-            <button class="chal-op-btn" data-op="mul" onclick="chalPickOp('mul')">✖ Multiplication</button>
-            <button class="chal-op-btn" data-op="div" onclick="chalPickOp('div')">➗ Division</button>
-            <button class="chal-op-btn" data-op="sq" onclick="chalPickOp('sq')">🔢 Roots</button>
-            <button class="chal-op-btn" data-op="tbl" onclick="chalPickOp('tbl')">📊 Tables</button>
+        <div class="chal-col">
+          <div class="chal-card-sec">
+            <div class="chal-section-title">1 · Choose Section</div>
+            <div class="chal-ops-row" id="chalOpsRow">
+              <button class="chal-op-btn" data-op="add"    onclick="chalPickOp('add')">➕ Addition</button>
+              <button class="chal-op-btn" data-op="sub"    onclick="chalPickOp('sub')">➖ Subtraction</button>
+              <button class="chal-op-btn" data-op="mul"    onclick="chalPickOp('mul')">✖ Multiply</button>
+              <button class="chal-op-btn" data-op="div"    onclick="chalPickOp('div')">➗ Division</button>
+              <button class="chal-op-btn" data-op="sq"     onclick="chalPickOp('sq')">√ Roots</button>
+              <button class="chal-op-btn" data-op="tbl"    onclick="chalPickOp('tbl')">📊 Tables</button>
+              <button class="chal-op-btn" data-op="pp"     onclick="chalPickOp('pp')">🧩 BODMAS</button>
+              <button class="chal-op-btn" data-op="simp"   onclick="chalPickOp('simp')">🏦 Simplify</button>
+              <button class="chal-op-btn" data-op="pctinc" onclick="chalPickOp('pctinc')">±% Inc/Dec</button>
+              <button class="chal-op-btn" data-op="succ"   onclick="chalPickOp('succ')">3–7× Succ</button>
+              <button class="chal-op-btn" data-op="pctmcq" onclick="chalPickOp('pctmcq')">🎯 % ↔ Frac</button>
+            </div>
+          </div>
+          <div class="chal-card-sec" id="chalComboPick">
+            <div class="chal-section-title">2 · Variant / Difficulty</div>
+            <div class="chal-combo-row" id="chalComboRow"></div>
+          </div>
+        </div>
 
-          </div>
-        </div>
-        <!-- Combo pick (hidden for tables/pp) -->
-        <div id="chalComboPick">
-          <div class="chal-section-title">2 · Choose Digit Combination</div>
-          <div class="chal-combo-row" id="chalComboRow"></div>
-        </div>
-
-        <!-- Difficulty -->
-        <div>
-          <div class="chal-section-title">3 · Choose Difficulty</div>
-          <div class="chal-diff-row">
-            <div class="chal-diff-btn" id="cdEasy" onclick="chalPickDiff('easy')">
-              <div class="diff-name">🟢 Easy</div>
-              <div class="diff-time">4.5 sec / Q</div>
+        <div class="chal-col">
+          <div class="chal-card-sec">
+            <div class="chal-section-title" id="chalStepPaceTitle">2 · Question Count &amp; Pace</div>
+            <div class="ctrl-group" id="chalCountRow" style="margin-bottom:10px">
+              <span class="ctrl-label">Count</span>
+              <button class="pill-btn" data-cnt="10" onclick="chalPickCount(10)">10</button>
+              <button class="pill-btn active" data-cnt="20" onclick="chalPickCount(20)">20</button>
+              <button class="pill-btn" data-cnt="30" onclick="chalPickCount(30)">30</button>
+              <button class="pill-btn" data-cnt="50" onclick="chalPickCount(50)">50</button>
             </div>
-            <div class="chal-diff-btn" id="cdMedium" onclick="chalPickDiff('medium')">
-              <div class="diff-name">🟡 Medium</div>
-              <div class="diff-time">3.0 sec / Q</div>
+            <div class="chal-diff-row">
+              <div class="chal-diff-btn" id="cdEasy" onclick="chalPickDiff('easy')"><div class="diff-name">🟢 Easy</div><div class="diff-time">6.0 s / Q</div></div>
+              <div class="chal-diff-btn" id="cdMedium" onclick="chalPickDiff('medium')"><div class="diff-name">🟡 Medium</div><div class="diff-time">4.0 s / Q</div></div>
+              <div class="chal-diff-btn" id="cdHard" onclick="chalPickDiff('hard')"><div class="diff-name">🔴 Hard</div><div class="diff-time">2.5 s / Q</div></div>
+              <div class="chal-diff-btn" id="cdCustom" onclick="chalPickDiff('custom')"><div class="diff-name">⚙️ Custom</div><div class="diff-time" id="cdCustomTime">5 s / Q</div></div>
             </div>
-            <div class="chal-diff-btn" id="cdHard" onclick="chalPickDiff('hard')">
-              <div class="diff-name">🔴 Hard</div>
-              <div class="diff-time">2.3 sec / Q</div>
-            </div>
-            <div class="chal-diff-btn" id="cdCustom" onclick="chalPickDiff('custom')">
-              <div class="diff-name">⚙️ Custom</div>
-              <div class="diff-time" id="cdCustomTime">– sec / Q</div>
+            <div class="chal-custom-time" id="chalCustomRow">
+              <span class="tbl-label">Seconds / Q:</span>
+              <input class="tbl-timer-input" id="chalCustomInp" type="number" value="5" min="1" max="120" step="0.5" oninput="chalUpdateCustomLabel()">
             </div>
           </div>
-          <div class="chal-custom-time" id="chalCustomRow">
-            <span class="tbl-label">Custom time (sec):</span>
-            <input class="chal-time-inp" id="chalCustomInp" type="number" value="5" min="1" max="60" step="0.5" oninput="chalUpdateCustomLabel()">
-          </div>
+          <button class="chal-start-btn" id="chalStartBtn" onclick="chalStart()">⚡ Start Challenge (20 Qs)</button>
         </div>
-        <button class="chal-start-btn" onclick="chalStart()">⚡ Start Challenge (30 Qs)</button>
       </div>
 
-      <!-- RUNNING SCREEN -->
       <div class="chal-run" id="chalRun">
         <div class="chal-hud">
-          <span class="chal-hud-pill accent" id="chalRunQ">Q 1 / 30</span>
+          <span class="chal-hud-pill accent" id="chalRunQ">Q 1 / 20</span>
           <span class="chal-hud-pill" id="chalRunSec">–.– s</span>
           <span class="chal-hud-pill" id="chalRunOp">–</span>
         </div>
@@ -1379,1303 +484,105 @@ html, body {
           <div class="chal-q-main" id="chalQMain">…</div>
           <div class="chal-q-blank">= ?</div>
         </div>
-        <div class="chal-timer-bar">
-          <div class="chal-timer-fill" id="chalTimerFill" style="width:100%"></div>
+        <div class="chal-timer-bar"><div class="chal-timer-fill" id="chalTimerFill" style="width:100%"></div></div>
+        <div style="display:flex;gap:8px">
+          <button class="tool-btn" onclick="chalSkipQ()">⏭ Next (<kbd>Space</kbd>)</button>
+          <button class="tool-btn" style="color:var(--sub);border-color:var(--sub-mid)" onclick="chalStop()">✕ Stop</button>
         </div>
-        <button class="chal-stop-btn" onclick="chalStop()">✕ Stop</button>
       </div>
 
-      <!-- REVIEW SCREEN -->
       <div class="chal-review" id="chalReview">
         <div class="chal-review-header">
-          <span class="chal-review-title">📋 Challenge Review — All 30 Questions</span>
-          <span class="chal-review-score" id="chalReviewScore">30 answers</span>
-          <button class="chal-replay-btn" onclick="chalReplay()">↺ New Challenge</button>
+          <span class="chal-review-title">📋 Challenge Review</span>
+          <span class="chal-review-score" id="chalReviewScore">20 answers</span>
+          <button class="tool-btn" id="chalFilterBtn" onclick="chalToggleMissedFilter()" disabled>Missed Only (0)</button>
+          <button class="tool-btn accent-pp" onclick="chalReplay()">↺ New Challenge</button>
         </div>
         <div class="chal-review-body">
           <div class="chal-review-card" id="chalReviewCard">
-            <div class="chal-rc-num" id="chalRcNum">Q 1 of 30</div>
+            <div class="chal-rc-num" id="chalRcNum">Q 1</div>
             <div class="chal-rc-q" id="chalRcQ">–</div>
             <div class="chal-rc-label">Answer</div>
             <div class="chal-rc-ans" id="chalRcAns">–</div>
+            <div class="chal-rc-steps hidden" id="chalRcSteps"></div>
+            <div class="chal-grade-row">
+              <button class="tool-btn" style="color:var(--green);border-color:rgba(74,222,128,0.45);background:var(--green-dim)" onclick="chalGradeCurrent('ok')">✓ Got It (<kbd>Y</kbd>)</button>
+              <button class="tool-btn" style="color:var(--red);border-color:var(--sub-mid);background:var(--red-dim)" onclick="chalGradeCurrent('miss')">✕ Missed (<kbd>X</kbd>)</button>
+            </div>
           </div>
           <div class="chal-nav-row">
             <button class="chal-nav-btn" id="chalNavPrev" onclick="chalNavStep(-1)">←</button>
-            <span class="chal-nav-pos" id="chalNavPos">1 / 30</span>
+            <span class="chal-nav-pos" id="chalNavPos">1 / 20</span>
             <button class="chal-nav-btn" id="chalNavNext" onclick="chalNavStep(1)">→</button>
           </div>
         </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ═══════════════ POWER PLAY PANEL ═══════════════ -->
-  <section class="op-panel" id="op-pp">
-    <div class="content-area">
-      <div class="content-toolbar">
-        <div>
-          <div class="toolbar-title">🎯 Power Play</div>
-          <div class="toolbar-sub" id="ppToolbarSub">BODMAS mixed ops · Easy · 4.5s / Q</div>
-        </div>
-        <div style="display:flex;gap:6px;align-items:center;flex-shrink:0">
-          <span class="tbl-label">Difficulty:</span>
-          <button class="tbl-range-btn pp-diff active" data-diff="easy"   onclick="ppSetDiff('easy')">🟢 Easy</button>
-          <button class="tbl-range-btn pp-diff"        data-diff="medium" onclick="ppSetDiff('medium')">🟡 Medium</button>
-          <button class="tbl-range-btn pp-diff"        data-diff="hard"   onclick="ppSetDiff('hard')">🔴 Hard</button>
-          </span>
-        </div>
-          <div style="display:flex;gap:8px;align-items:center;margin-top:6px">
-            <span class="tbl-label">&#9201; Custom time:</span>
-            <label class="pp-custom-toggle">
-              <input type="checkbox" id="ppUseCustomTime" onchange="ppToggleCustomTime()">
-              <span class="pp-toggle-track"><span class="pp-toggle-thumb"></span></span>
-            </label>
-            <input type="number" id="ppCustomSec" value="3" min="0.5" max="60" step="0.5"
-              class="tbl-timer-input" style="width:65px;display:none" oninput="ppSetDiff(ppDiff)">
-            <span class="tbl-label" id="ppCustomSecLabel" style="display:none">s / Q</span>
-          </div>
-        <button class="tool-btn" id="ppStartBtn" onclick="ppToggle()" style="color:var(--chal);border-color:var(--chal-mid)">▶ Start</button>
-        <button class="tool-btn" onclick="ppReset()" style="color:var(--muted2)">↺ Reset</button>
-      </div>
-      <div class="tbl-arena">
-        <div class="tbl-info-row">
-          <span class="tbl-count-badge" id="ppCountBadge">Q 0</span>
-          <span class="tbl-table-badge" id="ppDiffBadge" style="color:var(--chal);background:var(--chal-dim);border-color:var(--chal-mid)">🟢 Easy · 4.5s / Q</span>
-        </div>
-        <div class="tbl-question-box" id="ppQBox" style="min-width:420px;max-width:90%;border-color:#e879f933">
-          <div class="pp-q-text" id="ppQText">Press Start</div>
-          <div class="tbl-q-eq" id="ppQEq">= ?</div>
-          <div class="tbl-ans-reveal" id="ppAnsReveal" style="color:var(--chal)">–</div>
-        </div>
-        <div class="tbl-progress-bar" style="width:420px;max-width:90%">
-          <div class="tbl-progress-fill" id="ppProgressFill" style="width:100%;background:var(--chal)"></div>
-        </div>
-        <div style="font-size:0.72rem;color:var(--muted);text-align:center;margin-top:6px">Apply BODMAS · Answer shown after timer</div>
       </div>
     </div>
   </section>
 
 </div>
 
-<script>
-// ══════════════════════════════════════════════
-// UTILS
-// ══════════════════════════════════════════════
-function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
-
-function randNDigit(n) {
-  if (n === 1) return rand(1, 9);
-  const min = Math.pow(10, n - 1);
-  const max = Math.pow(10, n) - 1;
-  return rand(min, max);
-}
-
-function digitLabel(n) {
-  return n + '-digit';
-}
-
-// ══════════════════════════════════════════════
-// STOPWATCH
-// ══════════════════════════════════════════════
-let swMs = 0, swRunning = false, swTimer = null;
-
-function swFmt(ms) {
-  const m = Math.floor(ms / 60000);
-  const s = Math.floor((ms % 60000) / 1000);
-  const t = Math.floor((ms % 1000) / 100);
-  return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}.${t}`;
-}
-
-function swToggle() {
-  const btn = document.getElementById('swStartBtn');
-  const disp = document.getElementById('swDisplay');
-  if (!swRunning) {
-    swRunning = true;
-    swTimer = setInterval(() => {
-      swMs += 100;
-      disp.textContent = swFmt(swMs);
-    }, 100);
-    btn.textContent = '⏸ Pause';
-    btn.classList.add('active');
-    disp.classList.add('run');
-  } else {
-    swRunning = false;
-    clearInterval(swTimer);
-    btn.textContent = '▶ Resume';
-    btn.classList.remove('active');
-    disp.classList.remove('run');
-  }
-}
-
-function swReset() {
-  swRunning = false;
-  clearInterval(swTimer);
-  swMs = 0;
-  document.getElementById('swDisplay').textContent = '00:00.0';
-  document.getElementById('swDisplay').classList.remove('run');
-  document.getElementById('swStartBtn').textContent = '▶ Start';
-  document.getElementById('swStartBtn').classList.remove('active');
-}
-
-// ══════════════════════════════════════════════
-// OPERATION SWITCHING
-// ══════════════════════════════════════════════
-let currentOp = 'add';
-
-function switchOp(op) {
-  currentOp = op;
-  document.querySelectorAll('.op-tab').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('.op-panel').forEach(p => p.classList.remove('active'));
-  document.querySelector(`.op-tab.${op}`).classList.add('active');
-  document.getElementById('op-' + op).classList.add('active');
-  // Roots panel: render on first switch (grid was hidden at boot)
-  if (op === 'sq') sqRenderGrid();
-}
-
-// ══════════════════════════════════════════════
-// ADDITION — TWO MODES:
-//   'basic' = row-header + col-header lookup table (row + col = ?)
-//   NxN     = pure number grid, sum each row & col
-// ══════════════════════════════════════════════
-const addSizes = [
-  { key: 'basic', label: 'Basic', mode: 'basic', rows: 10, cols: 10 },
-  { key: '5x5',   label: '5×5',   mode: 'grid',  n: 5  },
-  { key: '6x6',   label: '6×6',   mode: 'grid',  n: 6  },
-  { key: '7x7',   label: '7×7',   mode: 'grid',  n: 7  },
-  { key: '8x8',   label: '8×8',   mode: 'grid',  n: 8  },
-  { key: '9x9',   label: '9×9',   mode: 'grid',  n: 9  },
-  { key: '10x10', label: '10×10', mode: 'grid',  n: 10 },
-];
-
-let addCurrent = 'basic';
-let addData = {};
-let addAnsVisible = false;
-
-// Addition digit combinations for Challenge Mode
-const addCombos = [];
-for (let a = 2; a <= 6; a++) {
-  for (let b = 2; b <= a; b++) {
-    addCombos.push({ a, b, key: `${a}x${b}` });
-  }
-}
-
-function addGenData(key) {
-  const cfg = addSizes.find(s => s.key === key);
-  if (cfg.mode === 'basic') {
-    // Generate pairs: each question is a+b=?
-    const questions = Array.from({length: 30}, () => {
-      const a = rand(10, 99);
-      const b = rand(10, 99);
-      return { a, b, ans: a + b };
-    });
-    addData[key] = { mode: 'basic', questions };
-  } else {
-    // Pure number grid — just random values to sum across rows and down cols
-    const grid = Array.from({length: cfg.n}, () =>
-      Array.from({length: cfg.n}, () => rand(10, 99))
-    );
-    addData[key] = { mode: 'grid', grid, n: cfg.n };
-  }
-}
-
-function addRenderTable(key) {
-  const d = addData[key];
-  const wrap = document.getElementById('add-table-wrap');
-  const visible = addAnsVisible;
-  let html = '';
-
-  if (d.mode === 'basic') {
-    // ── BASIC: individual a+b=? cards ──
-    wrap.innerHTML = '';
-    wrap.className = 'add-table-wrap';
-
-    // Use q-grid card system — same as sub/mul/div
-    html = `<div class="q-grid">`;
-    d.questions.forEach(q => {
-      const revealed = visible ? 'revealed' : '';
-      html += `
-        <div class="q-card ${revealed}" style="min-width:160px">
-          <div class="q-num">${q.a}</div>
-          <div class="q-op-line">
-            <span class="q-op-sym" style="color:var(--add)">+</span>
-            <span class="q-second">${q.b}</span>
-          </div>
-          <div class="q-ans-line">
-            <span class="blank-span q-blank">_ _ _</span>
-            <span class="ans-span q-answer" style="color:var(--add)">${q.ans}</span>
-          </div>
-        </div>`;
-    });
-    html += `</div>`;
-    wrap.innerHTML = html;
-    return;
-
-  } else {
-    // ── NxN GRID: sum rows and cols ──
-    const { grid, n } = d;
-    const rowTotals = grid.map(row => row.reduce((s, v) => s + v, 0));
-    const colTotals = Array.from({length: n}, (_, ci) => grid.reduce((s, row) => s + row[ci], 0));
-    const grand = rowTotals.reduce((a, b) => a + b, 0);
-
-    html += `<table><thead><tr>`;
-    html += `<th style="color:var(--muted);font-size:0.7rem">#</th>`;
-    for (let c = 0; c < n; c++) html += `<th style="color:var(--muted);font-size:0.7rem">C${c+1}</th>`;
-    html += `<th style="color:var(--add);font-size:0.7rem">Σ row</th></tr></thead><tbody>`;
-
-    grid.forEach((row, ri) => {
-      html += `<tr><th style="color:var(--muted);font-size:0.7rem">R${ri+1}</th>`;
-      row.forEach(v => { html += `<td>${v}</td>`; });
-      html += `<td class="total-col"><span class="ans-span">${rowTotals[ri]}</span><span class="blank-span">?</span></td>`;
-      html += `</tr>`;
-    });
-
-    html += `<tr><th style="color:var(--sub);font-size:0.7rem">Σ col</th>`;
-    colTotals.forEach(ct => {
-      html += `<td class="total-row"><span class="ans-span">${ct}</span><span class="blank-span">?</span></td>`;
-    });
-    html += `<td class="total-corner"><span class="ans-span">${grand}</span><span class="blank-span">?</span></td></tr>`;
-    html += `</tbody></table>`;
-
-    wrap.innerHTML = html;
-    wrap.className = 'add-table-wrap' + (visible ? ' add-answers' : '');
-  }
-}
-
-function addSwitchTab(key) {
-  addCurrent = key;
-  addAnsVisible = false;
-  const btn = document.getElementById('add-ans-btn');
-  btn.textContent = '👁 Show Answers';
-  btn.className = 'tool-btn ans-show';
-  document.querySelectorAll('#add-tab-bar .add-tab').forEach(t => t.classList.remove('active'));
-  document.querySelector(`#add-tab-bar [data-key="${key}"]`).classList.add('active');
-  const cfg = addSizes.find(s => s.key === key);
-  document.getElementById('add-toolbar-sub').textContent =
-    cfg.mode === 'basic'
-      ? `47 + 56 = ?  •  2-digit addition cards`
-      : `Sum each row → Total, sum each col → Total  (${cfg.n}×${cfg.n} grid)`;
-  if (!addData[key]) addGenData(key);
-  addRenderTable(key);
-}
-
-function addRefresh() {
-  addGenData(addCurrent);
-  addRenderTable(addCurrent);
-}
-
-function addToggleAns() {
-  addAnsVisible = !addAnsVisible;
-  const btn = document.getElementById('add-ans-btn');
-  if (addAnsVisible) {
-    btn.textContent = '🙈 Hide Answers';
-    btn.className = 'tool-btn ans-hide';
-  } else {
-    btn.textContent = '👁 Show Answers';
-    btn.className = 'tool-btn ans-show';
-  }
-  addRenderTable(addCurrent);
-}
-
-function addInit() {
-  const bar = document.getElementById('add-tab-bar');
-  bar.innerHTML = '';
-  addSizes.forEach(s => {
-    const btn = document.createElement('button');
-    btn.className = 'add-tab' + (s.key === addCurrent ? ' active' : '');
-    btn.dataset.key = s.key;
-    btn.textContent = s.label;
-    btn.onclick = () => addSwitchTab(s.key);
-    bar.appendChild(btn);
-    addGenData(s.key);
-  });
-  addRenderTable(addCurrent);
-}
-
-// ══════════════════════════════════════════════
-// SUBTRACTION / MULTIPLICATION / DIVISION
-// ══════════════════════════════════════════════
-
-// SUB combos: minuend 3-6 digits, subtrahend 2-6 digits (subtrahend <= minuend digits)
-const subCombos = [];
-for (let m = 3; m <= 6; m++) {
-  for (let s = 2; s <= m; s++) {
-    subCombos.push({ a: m, b: s, key: `${m}x${s}` });
-  }
-}
-
-// MUL combos: unique only — larger × smaller (a >= b), no duplicates like 2×3 vs 3×2
-const mulCombos = [];
-for (let a = 1; a <= 6; a++) {
-  for (let b = 1; b <= a; b++) {
-    mulCombos.push({ a, b, key: `${a}x${b}` });
-  }
-}
-
-// DIV combos: two groups interleaved by dividend size
-// Group A (normal): dividend > divisor → quotient ≥ 1
-// Group B (reverse): dividend < divisor → quotient 0.xxx
-// Layout: all normal combos first, then all reverse combos
-const divCombos = [];
-// Normal: d-digit ÷ v-digit where d > v
-for (let d = 2; d <= 6; d++) {
-  for (let v = 1; v < d; v++) {
-    divCombos.push({ a: d, b: v, key: `${d}d${v}`, small: false });
-  }
-}
-// Reverse: d-digit ÷ v-digit where d < v (quotient = 0.xxx)
-for (let d = 1; d <= 5; d++) {
-  for (let v = d + 1; v <= 6; v++) {
-    divCombos.push({ a: d, b: v, key: `r${d}d${v}`, small: true });
-  }
-}
-
-const opState = {
-  sub: { combos: subCombos, current: subCombos[0].key, ansVisible: false, data: {} },
-  mul: { combos: mulCombos, current: mulCombos[0].key, ansVisible: false, data: {} },
-  div: { combos: divCombos, current: divCombos[0].key, ansVisible: false, data: {} },
-};
-
-function opComboLabel(op, combo) {
-  if (op === 'sub') return `${combo.a}-digit − ${combo.b}-digit`;
-  if (op === 'mul') return `${combo.a}-digit × ${combo.b}-digit`;
-  if (op === 'div') {
-    if (combo.small) return `${combo.a}-digit ÷ ${combo.b}-digit  (0.xxx)`;
-    return `${combo.a}-digit ÷ ${combo.b}-digit`;
-  }
-}
-
-function opBadge(op, combo) {
-  if (op === 'sub') return `${combo.a}d−${combo.b}d`;
-  if (op === 'mul') return `${combo.a}d×${combo.b}d`;
-  if (op === 'div') return `${combo.a}d÷${combo.b}d`;
-}
-
-function genQuestion(op, combo) {
-  if (op === 'sub') {
-    const a = randNDigit(combo.a);
-    const bMax = Math.min(a, Math.pow(10, combo.b) - 1);
-    const bMin = Math.pow(10, combo.b - 1);
-    const b = bMin <= bMax ? rand(bMin, bMax) : rand(1, a);
-    return { a, b, ans: a - b };
-  }
-  if (op === 'mul') {
-    // combo.a >= combo.b always; show larger on top
-    const top = randNDigit(combo.a);
-    const bot = randNDigit(combo.b);
-    return { a: top, b: bot, ans: top * bot };
-  }
-  if (op === 'div') {
-    // Reverse combo: dividend < divisor → quotient always 0.xxx
-    if (combo.small) {
-      const dividend = randNDigit(combo.a);
-      const divisor  = randNDigit(combo.b);
-      const ans = parseFloat((dividend / divisor).toFixed(4));
-      return { a: dividend, b: divisor, ans, decimal: true };
-    }
-
-    // Normal combo: dividend > divisor → quotient ≥ 1
-    const divisor = randNDigit(combo.b);
-    const isDecimal = Math.random() < 0.6;
-
-    if (isDecimal) {
-      const minQ = Math.ceil(Math.pow(10, combo.a - 1) / divisor);
-      const maxQ = Math.floor((Math.pow(10, combo.a) - 1) / divisor);
-      if (minQ > maxQ) return genQuestion(op, combo);
-      const baseQ = rand(minQ, maxQ);
-      const remainder = rand(1, divisor - 1 > 0 ? divisor - 1 : 1);
-      const dividend = divisor * baseQ + remainder;
-      if (String(dividend).length !== combo.a) return genQuestion(op, combo);
-      const exactAns = parseFloat((dividend / divisor).toFixed(2));
-      return { a: dividend, b: divisor, ans: exactAns, decimal: true };
-    } else {
-      const minQ = Math.ceil(Math.pow(10, combo.a - 1) / divisor);
-      const maxQ = Math.floor((Math.pow(10, combo.a) - 1) / divisor);
-      if (minQ > maxQ) return genQuestion(op, combo);
-      const quotient = rand(minQ, maxQ);
-      const dividend = divisor * quotient;
-      return { a: dividend, b: divisor, ans: quotient, decimal: false };
-    }
-  }
-}
-
-function calcCardCount(op, combo) {
-  // Estimate how many cards fit without overflow based on combo
-  // Wider numbers need fewer cards; aim for roughly 3-4 rows
-  const totalDigits = combo.a + combo.b;
-  // Wider → fewer per row
-  if (totalDigits >= 10) return 12;
-  if (totalDigits >= 8) return 16;
-  if (totalDigits >= 6) return 20;
-  return 24;
-}
-
-function genOpData(op, comboKey) {
-  const state = opState[op];
-  const combo = state.combos.find(c => c.key === comboKey);
-  const count = calcCardCount(op, combo);
-  const questions = Array.from({length: count}, () => genQuestion(op, combo));
-  state.data[comboKey] = { questions, combo };
-}
-
-function opSymbol(op) {
-  return { sub: '−', mul: '×', div: '÷' }[op];
-}
-
-function renderOpGrid(op) {
-  const state = opState[op];
-  const comboKey = state.current;
-  if (!state.data[comboKey]) genOpData(op, comboKey);
-  const { questions, combo } = state.data[comboKey];
-  const grid = document.getElementById(op + '-grid');
-  const visible = state.ansVisible;
-
-  const sym = opSymbol(op);
-  const symClass = op + '-sym';
-
-  // Dynamic card min-width based on digit count — larger font needs more space
-  const ansLen = String(questions[0]?.ans || 0).length;
-  const maxDigits = Math.max(combo.a, combo.b, ansLen);
-  const minW = Math.max(160, maxDigits * 18 + 80);
-
-  let html = `<div class="q-grid">`;
-  questions.forEach((q) => {
-    const revealed = visible ? 'revealed' : '';
-    const decTag = (op === 'div' && q.decimal)
-      ? `<span style="font-size:0.62rem;color:var(--div);font-family:var(--font-ui);letter-spacing:0.8px;text-transform:uppercase;margin-bottom:4px;align-self:flex-start;background:var(--div-dim);padding:2px 7px;border-radius:4px;border:1px solid var(--div-mid)">≈ decimal</span>`
-      : '';
-    html += `
-      <div class="q-card ${revealed}" style="min-width:${minW}px">
-        ${decTag}
-        <div class="q-num">${q.a}</div>
-        <div class="q-op-line">
-          <span class="q-op-sym ${symClass}">${sym}</span>
-          <span class="q-second">${q.b}</span>
-        </div>
-        <div class="q-ans-line">
-          <span class="blank-span q-blank">_ _ _</span>
-          <span class="ans-span q-answer">${q.ans}</span>
-        </div>
-      </div>`;
-  });
-  html += '</div>';
-  grid.innerHTML = html;
-}
-
-function opSwitchCombo(op, comboKey) {
-  const state = opState[op];
-  state.current = comboKey;
-  state.ansVisible = false;
-
-  // Update answer button
-  const btn = document.getElementById(op + '-ans-btn');
-  btn.textContent = '👁 Show Answers';
-  btn.className = 'tool-btn ans-show';
-
-  // Update sidebar
-  document.querySelectorAll(`#${op}-combo-list .combo-item`).forEach(el => {
-    el.classList.toggle('active', el.dataset.key === comboKey);
-  });
-
-  // Update toolbar
-  const combo = state.combos.find(c => c.key === comboKey);
-  document.getElementById(op + '-toolbar-title').textContent = opComboLabel(op, combo);
-  document.getElementById(op + '-toolbar-sub').textContent =
-    op === 'sub' ? `${combo.a}-digit minus ${combo.b}-digit` :
-    op === 'mul' ? `${combo.a}-digit × ${combo.b}-digit` :
-    combo.small ? `${combo.a}-digit ÷ ${combo.b}-digit  •  quotient always 0.xxxx` :
-    `${combo.a}-digit ÷ ${combo.b}-digit  •  ~60% decimal quotients`;
-
-  if (!state.data[comboKey]) genOpData(op, comboKey);
-  renderOpGrid(op);
-}
-
-function opRefresh(op) {
-  const state = opState[op];
-  genOpData(op, state.current);
-  renderOpGrid(op);
-}
-
-function opToggleAns(op) {
-  const state = opState[op];
-  state.ansVisible = !state.ansVisible;
-  const btn = document.getElementById(op + '-ans-btn');
-  if (state.ansVisible) {
-    btn.textContent = '🙈 Hide Answers';
-    btn.className = 'tool-btn ans-hide';
-  } else {
-    btn.textContent = '👁 Show Answers';
-    btn.className = 'tool-btn ans-show';
-  }
-  renderOpGrid(op);
-}
-
-function initOpSidebar(op) {
-  const state = opState[op];
-  const list = document.getElementById(op + '-combo-list');
-  list.innerHTML = '';
-  let addedDivider = false;
-  // For division, add a header for normal combos first
-  if (op === 'div') {
-    const hdr = document.createElement('div');
-    hdr.style.cssText = 'padding:6px 10px 4px;font-size:0.65rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--add);opacity:0.8;';
-    hdr.textContent = '≥1  Quotient';
-    list.appendChild(hdr);
-  }
-  state.combos.forEach(combo => {
-    // For division, insert a section header when we hit the first reverse (small) combo
-    if (op === 'div' && combo.small && !addedDivider) {
-      addedDivider = true;
-      const sep = document.createElement('div');
-      sep.style.cssText = 'padding:8px 10px 4px;font-size:0.65rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--div);opacity:0.7;border-top:1px solid var(--border);margin-top:4px;';
-      sep.textContent = '0.xxx  Quotient';
-      list.appendChild(sep);
-    }
-    const item = document.createElement('div');
-    item.className = `combo-item ${op}-c` + (combo.key === state.current ? ' active' : '');
-    item.dataset.key = combo.key;
-    item.innerHTML = `
-      <span class="combo-badge">${opBadge(op, combo)}</span>
-      <span class="combo-label">${opComboLabel(op, combo)}</span>`;
-    item.onclick = () => opSwitchCombo(op, combo.key);
-    list.appendChild(item);
-  });
-
-  // Set initial toolbar
-  const combo = state.combos.find(c => c.key === state.current);
-  document.getElementById(op + '-toolbar-title').textContent = opComboLabel(op, combo);
-  document.getElementById(op + '-toolbar-sub').textContent =
-    op === 'sub' ? `${combo.a}-digit minus ${combo.b}-digit` :
-    op === 'mul' ? `${combo.a}-digit × ${combo.b}-digit` :
-    combo.small ? `${combo.a}-digit ÷ ${combo.b}-digit  •  quotient always 0.xxxx` :
-    `${combo.a}-digit ÷ ${combo.b}-digit  •  ~60% decimal quotients`;
-
-  genOpData(op, state.current);
-  renderOpGrid(op);
-}
-
-// ══════════════════════════════════════════════
-// TABLES TESTING
-// ══════════════════════════════════════════════
-let tblRunning = false;
-let tblTimer = null;
-let tblCount = 0;
-let tblCurrentA = 1, tblCurrentB = 1;
-let tblPhase = 'idle'; // 'question' | 'answer' | 'idle'
-let tblRAF = null;
-let tblStartTime = 0;
-let tblDuration = 3000;
-let tblRangeMin = 1, tblRangeMax = 50, tblRangeMode = '1-50';
-
-function tblGetDuration() {
-  const v = parseFloat(document.getElementById('tblTimerInput').value);
-  return (isNaN(v) || v < 0.5 ? 3 : v) * 1000;
-}
-
-function tblSetRange(mode) {
-  tblRangeMode = mode;
-  document.querySelectorAll('.tbl-range-btn[data-range]').forEach(b => {
-    b.classList.toggle('active', b.dataset.range === mode);
-  });
-  const customEl = document.getElementById('tblCustomRange');
-  if (mode === 'custom') {
-    customEl.classList.add('show');
-    tblSyncCustom();
-  } else {
-    customEl.classList.remove('show');
-    const parts = mode.split('-').map(Number);
-    tblRangeMin = parts[0]; tblRangeMax = parts[1];
-    const rb = document.getElementById('tblRangeBadge');
-    if (rb) rb.textContent = `Range: ${tblRangeMin} – ${tblRangeMax}`;
-  }
-}
-
-function tblSyncCustom() {
-  tblRangeMin = Math.max(1, parseInt(document.getElementById('tblRangeMin').value) || 1);
-  tblRangeMax = Math.max(tblRangeMin + 1, parseInt(document.getElementById('tblRangeMax').value) || 50);
-  const rb = document.getElementById('tblRangeBadge');
-  if (rb) rb.textContent = `Range: ${tblRangeMin} – ${tblRangeMax}`;
-}
-
-function tblNewQuestion() {
-  tblCount++;
-  tblCurrentA = rand(tblRangeMin, tblRangeMax);
-  tblCurrentB = Math.floor(Math.random() * 12) + 1;
-  const ans = tblCurrentA * tblCurrentB;
-
-  const box = document.getElementById('tblQBox');
-  const qText = document.getElementById('tblQText');
-  const qEq = document.getElementById('tblQEq');
-  const ansEl = document.getElementById('tblAnsReveal');
-  const badge = document.getElementById('tblTableBadge');
-  const countBadge = document.getElementById('tblCountBadge');
-
-  box.classList.remove('show-ans');
-  qText.textContent = `${tblCurrentA} × ${tblCurrentB}`;
-  qEq.textContent = '= ?';
-  ansEl.textContent = ans;
-  badge.textContent = `Table: ${tblCurrentA}`;
-  countBadge.textContent = `Q ${tblCount}`;
-
-  box.classList.remove('flash-in');
-  void box.offsetWidth;
-  box.classList.add('flash-in');
-  document.getElementById('tblToolbarSub') && (document.getElementById('tblToolbarSub').textContent = `Random tables 1–50 · Q ${tblCount}`);
-
-  tblPhase = 'question';
-  tblRunBar(tblGetDuration(), 'question');
-}
-
-function tblRunBar(duration, phase) {
-  const fill = document.getElementById('tblProgressFill');
-  tblStartTime = performance.now();
-  tblDuration = duration;
-
-  if (tblRAF) cancelAnimationFrame(tblRAF);
-
-  function step(now) {
-    if (!tblRunning) return;
-    const elapsed = now - tblStartTime;
-    const pct = Math.max(0, 1 - elapsed / duration);
-    fill.style.width = (pct * 100) + '%';
-    fill.className = 'tbl-progress-fill' + (pct < 0.3 ? ' danger' : '');
-
-    if (elapsed >= duration) {
-      if (phase === 'question') {
-        // Show answer briefly
-        document.getElementById('tblQBox').classList.add('show-ans');
-        tblPhase = 'answer';
-        tblRunBar(1200, 'answer');
-      } else {
-        tblNewQuestion();
-      }
-    } else {
-      tblRAF = requestAnimationFrame(step);
-    }
-  }
-  tblRAF = requestAnimationFrame(step);
-}
-
-function tblToggle() {
-  const btn = document.getElementById('tblStartBtn');
-  if (!tblRunning) {
-    tblRunning = true;
-    btn.textContent = '⏸ Pause';
-    btn.style.color = 'var(--mul)';
-    tblNewQuestion();
-  } else {
-    tblRunning = false;
-    if (tblRAF) cancelAnimationFrame(tblRAF);
-    btn.textContent = '▶ Resume';
-    btn.style.color = 'var(--tbl)';
-  }
-}
-
-function tblReset() {
-  tblRunning = false;
-  tblCount = 0;
-  if (tblRAF) cancelAnimationFrame(tblRAF);
-  const btn = document.getElementById('tblStartBtn');
-  btn.textContent = '▶ Start';
-  btn.style.color = 'var(--tbl)';
-  document.getElementById('tblQBox').classList.remove('show-ans', 'flash-in');
-  document.getElementById('tblQText').textContent = 'Press Start';
-  document.getElementById('tblQEq').textContent = '— = ?';
-  document.getElementById('tblAnsReveal').textContent = '–';
-  document.getElementById('tblCountBadge').textContent = 'Q 0';
-  document.getElementById('tblTableBadge').textContent = 'Table: –';
-  document.getElementById('tblProgressFill').style.width = '100%';
-}
-
-// ══════════════════════════════════════════════
-// CHALLENGE MODE
-// ══════════════════════════════════════════════
-const CHAL_TOTAL = 30;
-let chalOp = null;
-let chalComboKey = null;
-let chalDiff = 'medium';
-let chalCustomSec = 5;
-let chalQuestions = [];
-let chalIdx = 0;
-let chalRunning = false;
-let chalRAF = null;
-let chalStartTime = 0;
-let chalTimeSec = 3;
-let chalPpLevel = 'easy';
-let chalReviewIdx = 0;
-
-const CHAL_TIMES = { easy: 4.5, medium: 3.0, hard: 2.3 };
-
-function chalPickOp(op) {
-  chalOp = op;
-  document.querySelectorAll('#chalOpsRow .chal-op-btn').forEach(b => {
-    b.className = 'chal-op-btn';
-    if (b.dataset.op === op) b.className = `chal-op-btn active-${op}`;
-  });
-  const comboPick = document.getElementById('chalComboPick');
-  if (op === 'tbl') {
-    comboPick.style.display = 'none';
-    chalComboKey = null;
-  } else {
-    comboPick.style.display = '';
-    chalBuildCombos(op);
-  }
-}
-
-function chalBuildCombos(op) {
-  const row = document.getElementById('chalComboRow');
-  row.innerHTML = '';
-  chalComboKey = null;
-  let combos = [];
-  if (op === 'add') combos = addCombos.map(c => ({ key: c.key, label: `${c.a}d+${c.b}d` }));
-  else if (op === 'sub') combos = subCombos.map(c => ({ key: c.key, label: `${c.a}d−${c.b}d` }));
-  else if (op === 'mul') combos = mulCombos.map(c => ({ key: c.key, label: `${c.a}d×${c.b}d` }));
-  else if (op === 'div') combos = divCombos.map(c => ({ key: c.key, label: opBadge('div', c) }));
-  else if (op === 'sq') {
-    const sqModes = ['sq2','sq3','cb2','cb3','sqrt2','sqrt3','sqrt4','cbrt2','cbrt3','cbrt4'];
-    combos = sqModes.map(m => ({ key: m, label: m }));
-  }
-  combos.forEach((c, i) => {
-    const btn = document.createElement('button');
-    btn.className = 'chal-combo-btn';
-    btn.textContent = c.label;
-    btn.dataset.key = c.key;
-    btn.onclick = () => {
-      chalComboKey = c.key;
-      row.querySelectorAll('.chal-combo-btn').forEach(b => b.classList.remove('sel'));
-      btn.classList.add('sel');
-    };
-    row.appendChild(btn);
-    if (i === 0) { chalComboKey = c.key; btn.classList.add('sel'); }
-  });
-}
-
-function chalPpDiff(level) {
-  chalPpLevel = level;
-  document.querySelectorAll('#chalPPConfig .chal-op-btn').forEach(b => {
-    b.className = 'chal-op-btn';
-    if (b.dataset.pp === level) b.className = 'chal-op-btn active-pp';
-  });
-}
-
-function chalPickDiff(d) {
-  chalDiff = d;
-  ['easy','medium','hard','custom'].forEach(x => {
-    const el = document.getElementById('cd' + x.charAt(0).toUpperCase() + x.slice(1));
-    if (el) el.className = 'chal-diff-btn' + (x === d ? ` sel-${x}` : '');
-  });
-  document.getElementById('chalCustomRow').className = 'chal-custom-time' + (d === 'custom' ? ' show' : '');
-}
-
-function chalUpdateCustomLabel() {
-  const v = parseFloat(document.getElementById('chalCustomInp').value);
-  document.getElementById('cdCustomTime').textContent = (isNaN(v) ? '–' : v) + ' sec / Q';
-}
-
-function chalGetTime() {
-  if (chalDiff === 'custom') {
-    const v = parseFloat(document.getElementById('chalCustomInp').value);
-    return isNaN(v) || v < 0.5 ? 5 : v;
-  }
-  return CHAL_TIMES[chalDiff] || 3;
-}
-
-function chalGenQuestion() {
-  if (chalOp === 'tbl') {
-    const a = Math.floor(Math.random() * 50) + 1;
-    const b = Math.floor(Math.random() * 12) + 1;
-    return { q: `${a} × ${b}`, ans: a * b };
-  }
-  if (chalOp === 'pp') {
-    return chalGenPowerPlay();
-  }
-  if (chalOp === 'add') {
-    const combo = addCombos.find(c => c.key === (chalComboKey || addCombos[0].key));
-    const top = randNDigit(combo.a);
-    const bot = randNDigit(combo.b);
-    return { q: `${top} + ${bot}`, ans: top + bot };
-  }
-  if (chalOp === 'sub' || chalOp === 'mul' || chalOp === 'div') {
-    const state = opState[chalOp];
-    const combo = state.combos.find(c => c.key === (chalComboKey || state.combos[0].key));
-    const q = genQuestion(chalOp, combo);
-    const symMap = { sub: '−', mul: '×', div: '÷' };
-    return { q: `${q.a} ${symMap[chalOp]} ${q.b}`, ans: q.ans };
-  }
-  if (chalOp === 'sq') {
-    const mode = chalComboKey || 'sq2';
-    if (!sqData[mode]) sqGenData(mode);
-    const pool = sqData[mode].questions;
-    if (!pool || pool.length === 0) return { q: '?', ans: 0 };
-    const item = pool[Math.floor(Math.random() * pool.length)];
-    const type = sqData[mode].type;
-    const symMap = { sq: '²', cb: '³', sqrt: '√', cbrt: '∛' };
-    if (type === 'sq' || type === 'cb') return { q: `${item.display}${symMap[type]}`, ans: item.ans };
-    return { q: `${symMap[type]}${item.display}`, ans: item.ans };
-  }
-  return { q: '?', ans: 0 };
-}
-
-function chalGenPowerPlay() {
-  let terms = 2, minD = 2, maxD = 2;
-  if (chalPpLevel === 'medium') { terms = 3; minD = 2; maxD = 3; }
-  if (chalPpLevel === 'hard')   { terms = Math.floor(Math.random() * 2) + 4; minD = 3; maxD = 4; }
-  const nums = Array.from({ length: terms }, () => {
-    const d = minD + Math.floor(Math.random() * (maxD - minD + 1));
-    return randNDigit(d);
-  });
-  const total = nums.reduce((a, b) => a + b, 0);
-  return { q: nums.join(' + '), ans: total };
-}
-
-function chalStart() {
-  if (!chalOp) { alert('Please choose a section first!'); return; }
-  // Generate 30 questions
-  chalQuestions = Array.from({ length: CHAL_TOTAL }, () => chalGenQuestion());
-  chalIdx = 0;
-  chalTimeSec = chalGetTime();
-
-  document.getElementById('chalSetup').style.display = 'none';
-  document.getElementById('chalReview').className = 'chal-review';
-  const run = document.getElementById('chalRun');
-  run.className = 'chal-run visible';
-  const opLabel = {
-    add:'Addition', sub:'Subtraction', mul:'Multiplication',
-    div:'Division', sq:'Roots', tbl:'Tables', pp:'Power Play'
-  }[chalOp];
-  document.getElementById('chalRunOp').textContent = opLabel;
-  document.getElementById('chalToolbarSub').textContent = `${opLabel} · ${chalTimeSec}s / Q · ${CHAL_TOTAL} Qs`;
-  chalRunning = true;
-  chalShowQ();
-}
-
-function chalShowQ() {
-  if (chalIdx >= CHAL_TOTAL) { chalFinish(); return; }
-  const q = chalQuestions[chalIdx];
-  document.getElementById('chalRunQ').textContent = `Q ${chalIdx + 1} / ${CHAL_TOTAL}`;
-  document.getElementById('chalQMain').textContent = q.q;
-  const box = document.getElementById('chalQBox');
-  box.classList.remove('flash-in');
-  void box.offsetWidth;
-  box.classList.add('flash-in');
-  chalRunTimer();
-}
-
-function chalRunTimer() {
-  chalStartTime = performance.now();
-  const duration = chalTimeSec * 1000;
-  const fill = document.getElementById('chalTimerFill');
-  const secEl = document.getElementById('chalRunSec');
-  if (chalRAF) cancelAnimationFrame(chalRAF);
-
-  function step(now) {
-    if (!chalRunning) return;
-    const elapsed = now - chalStartTime;
-    const pct = Math.max(0, 1 - elapsed / duration);
-    const remSec = Math.max(0, chalTimeSec - elapsed / 1000).toFixed(1);
-    fill.style.width = (pct * 100) + '%';
-    fill.className = 'chal-timer-fill' + (pct < 0.25 ? ' danger' : pct < 0.5 ? ' warn' : '');
-    secEl.textContent = remSec + ' s';
-    if (elapsed >= duration) {
-      chalIdx++;
-      chalShowQ();
-    } else {
-      chalRAF = requestAnimationFrame(step);
-    }
-  }
-  chalRAF = requestAnimationFrame(step);
-}
-
-function chalStop() {
-  chalRunning = false;
-  if (chalRAF) cancelAnimationFrame(chalRAF);
-  document.getElementById('chalRun').className = 'chal-run';
-  document.getElementById('chalSetup').style.display = '';
-  document.getElementById('chalToolbarSub').textContent = '30 questions · timed · end review';
-}
-
-function chalFinish() {
-  chalRunning = false;
-  if (chalRAF) cancelAnimationFrame(chalRAF);
-  document.getElementById('chalRun').className = 'chal-run';
-  chalReviewIdx = 0;
-  document.getElementById('chalReviewScore').textContent = `${CHAL_TOTAL} answers`;
-  const review = document.getElementById('chalReview');
-  review.className = 'chal-review visible';
-  chalShowReviewCard();
-}
-
-function chalShowReviewCard() {
-  const i = chalReviewIdx;
-  const q = chalQuestions[i];
-  document.getElementById('chalRcNum').textContent = `Q ${i + 1} of ${CHAL_TOTAL}`;
-  document.getElementById('chalRcQ').textContent = q.q;
-  document.getElementById('chalRcAns').textContent = q.ans;
-  document.getElementById('chalNavPos').textContent = `${i + 1} / ${CHAL_TOTAL}`;
-  document.getElementById('chalNavPrev').disabled = i === 0;
-  document.getElementById('chalNavNext').disabled = i === CHAL_TOTAL - 1;
-}
-
-function chalNavStep(dir) {
-  chalReviewIdx = Math.max(0, Math.min(CHAL_TOTAL - 1, chalReviewIdx + dir));
-  const card = document.getElementById('chalReviewCard');
-  card.classList.remove('flash-in');
-  void card.offsetWidth;
-  card.classList.add('flash-in');
-  chalShowReviewCard();
-}
-
-function chalReplay() {
-  document.getElementById('chalReview').className = 'chal-review';
-  document.getElementById('chalSetup').style.display = '';
-  document.getElementById('chalToolbarSub').textContent = '30 questions · timed · end review';
-  chalOp = null;
-  chalComboKey = null;
-  document.querySelectorAll('#chalOpsRow .chal-op-btn').forEach(b => b.className = 'chal-op-btn');
-  document.getElementById('chalComboPick').style.display = 'none';
-}
-
-// ══════════════════════════════════════════════
-// POWER PLAY STANDALONE
-// ══════════════════════════════════════════════
-let ppRunning = false;
-let ppCount   = 0;
-let ppDiff    = 'easy';
-let ppRAF     = null;
-let ppStart   = 0;
-
-const PP_TIMES = { easy: 4.5, medium: 3.0, hard: 2.3 };
-
-function ppGetTime() {
-  const cb = document.getElementById('ppUseCustomTime');
-  if (cb && cb.checked) {
-    const v = parseFloat(document.getElementById('ppCustomSec').value);
-    return isNaN(v) || v < 0.5 ? 5 : v;
-  }
-  return PP_TIMES[ppDiff] || 4.5;
-}
-function ppToggleCustomTime() {
-  const on = document.getElementById('ppUseCustomTime').checked;
-  document.getElementById('ppCustomSec').style.display = on ? '' : 'none';
-  document.getElementById('ppCustomSecLabel').style.display = on ? '' : 'none';
-  ppSetDiff(ppDiff);
-}
-
-// ── BODMAS Question Templates ──────────────────
-// All answers are whole numbers. BODMAS order applies to displayed expressions.
-const PP_T = {
-  // Easy: 1–2 digit operands (1–99)
-  easy: [
-    () => { const b=rand(2,9),c=rand(2,9),a=rand(10,99); return {q:`${a} + ${b} × ${c}`, ans:a+b*c}; },
-    () => { const b=rand(2,9),c=rand(2,9),bc=b*c,a=bc+rand(1,50); return {q:`${a} − ${b} × ${c}`, ans:a-bc}; },
-    () => { const a=rand(2,9),b=rand(10,99),c=rand(10,99); return {q:`${a} × ${b} + ${c}`, ans:a*b+c}; },
-    () => { const a=rand(2,9),b=rand(10,99),p=a*b,c=rand(1,Math.min(p-1,50)); return {q:`${a} × ${b} − ${c}`, ans:p-c}; },
-    () => { const a=rand(10,50),b=rand(10,49),c=rand(2,9); return {q:`(${a} + ${b}) × ${c}`, ans:(a+b)*c}; },
-    () => { const r=rand(10,50),b=rand(2,9),c=rand(2,9),a=r+b; return {q:`(${a} − ${b}) × ${c}`, ans:r*c}; },
-    () => { const b=rand(2,9),k=rand(2,9),a=b*k,c=rand(10,99); return {q:`${a} ÷ ${b} + ${c}`, ans:k+c}; },
-    () => { const c=rand(2,9),k=rand(2,9),b=c*k,a=rand(2,9); return {q:`${a} × ${b} ÷ ${c}`, ans:a*k}; },
-  ],
-  // Medium: 2–3 digit operands (10–999)
-  medium: [
-    () => { const a=rand(10,99),b=rand(10,99),c=rand(10,99),d=rand(2,9); return {q:`${a} × ${b} + ${c} × ${d}`, ans:a*b+c*d}; },
-    () => { let a,b,c,d; do{a=rand(10,99);b=rand(10,99);c=rand(10,99);d=rand(2,9);}while(a*b<=c*d); return {q:`${a} × ${b} − ${c} × ${d}`, ans:a*b-c*d}; },
-    () => { const a=rand(10,99),b=rand(10,99),c=rand(2,9),p=(a+b)*c,d=rand(1,Math.min(p-1,99)); return {q:`(${a} + ${b}) × ${c} − ${d}`, ans:p-d}; },
-    () => { const b=rand(10,99),c=rand(2,9),a=rand(100,999),d=rand(10,Math.min(a-1,99)); return {q:`${a} + ${b} × ${c} − ${d}`, ans:a+b*c-d}; },
-    () => { const c=rand(2,9),k=rand(10,99),b=c*k,a=rand(10,99),d=rand(10,99); return {q:`${a} × ${b} ÷ ${c} + ${d}`, ans:a*k+d}; },
-    () => { const a=rand(2,9),b=rand(10,99),c=rand(10,99),p=a*(b+c),d=rand(10,Math.min(p-1,99)); return {q:`${a} × (${b} + ${c}) − ${d}`, ans:p-d}; },
-    () => { const b=rand(2,9),k=rand(10,99),a=b*k,c=rand(10,99),d=rand(2,9); return {q:`${a} ÷ ${b} + ${c} × ${d}`, ans:k+c*d}; },
-    () => { const d=rand(2,9),m=rand(10,99),c=d*m,b=rand(10,99),a=rand(100,999); return {q:`${a} + ${b} × ${c} ÷ ${d}`, ans:a+b*m}; },
-  ],
-  // Hard: 3–4 digit operands (100–9999)
-  hard: [
-    () => { const b=rand(100,999),c=rand(10,99),a=rand(1000,9999); return {q:`${a} + ${b} × ${c}`, ans:a+b*c}; },
-    () => { const a=rand(100,999),b=rand(10,99),c=rand(1000,9999); return {q:`${a} × ${b} + ${c}`, ans:a*b+c}; },
-    () => { const a=rand(100,999),b=rand(10,99),p=a*b,c=rand(100,Math.min(p-1,9999)); return {q:`${a} × ${b} − ${c}`, ans:p-c}; },
-    () => { const b=rand(100,999),c=rand(10,99),a=rand(1000,9999),d=rand(100,Math.min(a-1,999)); return {q:`${a} + ${b} × ${c} − ${d}`, ans:a+b*c-d}; },
-    () => { const d=rand(2,9),m=rand(10,99),c=d*m,a=rand(100,999),b=rand(100,999); return {q:`(${a} + ${b}) × ${c} ÷ ${d}`, ans:(a+b)*m}; },
-    () => { const r=rand(100,999),b=rand(100,999),c=rand(10,99),a=r+b; return {q:`(${a} − ${b}) × ${c}`, ans:r*c}; },
-    () => { const c=rand(2,9),k=rand(100,999),b=c*k,a=rand(100,999),d=rand(1000,9999); return {q:`${a} × ${b} ÷ ${c} + ${d}`, ans:a*k+d}; },
-    () => { const b=rand(2,9),k=rand(100,999),a=b*k,c=rand(100,999),d=rand(1000,9999); return {q:`${a} ÷ ${b} × ${c} + ${d}`, ans:k*c+d}; },
-  ]
-}
-
-
-
-function ppSetDiff(diff) {
-  ppDiff = diff;
-  document.querySelectorAll('.tbl-range-btn.pp-diff').forEach(b => {
-    b.classList.toggle('active', b.dataset.diff === diff);
-  });
-  const iconMap = { easy:'🟢', medium:'🟡', hard:'🔴' };
-  const ic = iconMap[diff] || '';
-  const nm = diff.charAt(0).toUpperCase() + diff.slice(1);
-  const t  = ppGetTime();
-  const tLabel = ppGetTime() === PP_TIMES[diff]
-    ? t + 's'
-    : t + 's ✨custom';
-  document.getElementById('ppDiffBadge').textContent = ic+' '+nm+' · '+tLabel+' / Q';
-  document.getElementById('ppToolbarSub').textContent = 'BODMAS mixed ops · '+ic+' '+nm+' · '+t+'s / Q';
-}
-
-function ppGenQ() {
-  const templates = PP_T[ppDiff];
-  return templates[Math.floor(Math.random() * templates.length)]();
-}
-
-function ppNewQuestion() {
-  ppCount++;
-  const q = ppGenQ();
-  const box = document.getElementById('ppQBox');
-  document.getElementById('ppQText').textContent = q.q;
-  document.getElementById('ppQEq').textContent = '= ?';
-  document.getElementById('ppAnsReveal').textContent = q.ans;
-  document.getElementById('ppCountBadge').textContent = `Q ${ppCount}`;
-  box.classList.remove('show-ans', 'flash-in');
-  void box.offsetWidth;
-  box.classList.add('flash-in');
-  ppRunBar(ppGetTime() * 1000, 'question');
-}
-
-function ppRunBar(duration, phase) {
-  const fill = document.getElementById('ppProgressFill');
-  ppStart = performance.now();
-  if (ppRAF) cancelAnimationFrame(ppRAF);
-
-  function step(now) {
-    if (!ppRunning) return;
-    const elapsed = now - ppStart;
-    const pct = Math.max(0, 1 - elapsed / duration);
-    fill.style.width = (pct * 100) + '%';
-    fill.style.background = pct < 0.3 ? 'var(--sub)' : pct < 0.55 ? 'var(--mul)' : 'var(--chal)';
-    if (elapsed >= duration) {
-      if (phase === 'question') {
-        document.getElementById('ppQBox').classList.add('show-ans');
-        ppRunBar(1400, 'answer');
-      } else {
-        ppNewQuestion();
-      }
-    } else {
-      ppRAF = requestAnimationFrame(step);
-    }
-  }
-  ppRAF = requestAnimationFrame(step);
-}
-
-function ppToggle() {
-  const btn = document.getElementById('ppStartBtn');
-  if (!ppRunning) {
-    ppRunning = true;
-    btn.textContent = '⏸ Pause';
-    btn.style.color = 'var(--mul)';
-    ppNewQuestion();
-  } else {
-    ppRunning = false;
-    if (ppRAF) cancelAnimationFrame(ppRAF);
-    btn.textContent = '▶ Resume';
-    btn.style.color = 'var(--chal)';
-  }
-}
-
-function ppReset() {
-  ppRunning = false; ppCount = 0;
-  if (ppRAF) cancelAnimationFrame(ppRAF);
-  const btn = document.getElementById('ppStartBtn');
-  btn.textContent = '▶ Start'; btn.style.color = 'var(--chal)';
-  document.getElementById('ppQBox').classList.remove('show-ans', 'flash-in');
-  document.getElementById('ppQText').textContent = 'Press Start';
-  document.getElementById('ppQEq').textContent = '= ?';
-  document.getElementById('ppAnsReveal').textContent = '–';
-  document.getElementById('ppCountBadge').textContent = 'Q 0';
-  document.getElementById('ppProgressFill').style.width = '100%';
-  document.getElementById('ppProgressFill').style.background = 'var(--chal)';
-}
-
-// ══════════════════════════════════════════════
-// BOOT
-// ══════════════════════════════════════════════
-window.addEventListener('DOMContentLoaded', () => {
-  addInit();
-  initOpSidebar('sub');
-  initOpSidebar('mul');
-  initOpSidebar('div');
-  sqInit();
-  // Challenge mode: hide combo pick initially
-  document.getElementById('chalComboPick').style.display = 'none';
-  // Default difficulty
-  chalPickDiff('medium');
-});
-
-// ══════════════════════════════════════════════
-// SQUARES & ROOTS
-// ══════════════════════════════════════════════
-
-let sqCurrentMode = 'sq2';
-let sqAnsVisible  = false;
-let sqData        = {};
-
-function sqParseMode(mode) {
-  // Returns { type: 'sq'|'cb'|'sqrt'|'cbrt', digits: number }
-  if (mode.startsWith('cbrt')) return { type: 'cbrt', digits: parseInt(mode.slice(4)) };
-  if (mode.startsWith('sqrt')) return { type: 'sqrt', digits: parseInt(mode.slice(4)) };
-  if (mode.startsWith('cb'))   return { type: 'cb',   digits: parseInt(mode.slice(2)) };
-  if (mode.startsWith('sq'))   return { type: 'sq',   digits: parseInt(mode.slice(2)) };
-  return { type: 'sq', digits: 2 };
-}
-
-function buildPool(min, max) {
-  const p = [];
-  for (let n = min; n <= max; n++) p.push(n);
-  return p;
-}
-
-function sqGenData(mode) {
-  const { type, digits } = sqParseMode(mode);
-  const lo = digits === 1 ? 1 : Math.pow(10, digits - 1);
-  const hi = Math.pow(10, digits) - 1;
-  let questions = [];
-
-  if (type === 'sq') {
-    // n-digit number → find n²
-    const pool = buildPool(lo, hi);
-    const shuffled = pool.sort(() => Math.random() - 0.5).slice(0, 24);
-    questions = shuffled.map(n => ({ display: n, ans: n * n, type: 'sq' }));
-
-  } else if (type === 'cb') {
-    // n-digit number → find n³
-    const pool = buildPool(lo, hi);
-    const shuffled = pool.sort(() => Math.random() - 0.5).slice(0, 24);
-    questions = shuffled.map(n => ({ display: n, ans: n * n * n, type: 'cb' }));
-
-  } else if (type === 'sqrt') {
-    // perfect squares whose value has 'digits' digits → find √
-    const rootLo = Math.ceil(Math.sqrt(lo));
-    const rootHi = Math.floor(Math.sqrt(hi));
-    if (rootLo > rootHi) { sqData[mode] = { questions: [], type }; return; }
-    const pool = buildPool(rootLo, rootHi);
-    const shuffled = pool.sort(() => Math.random() - 0.5).slice(0, 24);
-    questions = shuffled.map(r => ({ display: r * r, ans: r, type: 'sqrt' }));
-
-  } else {
-    // cbrt: perfect cubes whose value has 'digits' digits → find ∛
-    const rootLo = Math.ceil(Math.cbrt(lo));
-    const rootHi = Math.floor(Math.cbrt(hi));
-    if (rootLo > rootHi) { sqData[mode] = { questions: [], type }; return; }
-    const pool = [];
-    for (let r = rootLo; r <= rootHi; r++) {
-      const cube = Math.round(r * r * r);
-      if (cube >= lo && cube <= hi) pool.push(r);
-    }
-    if (pool.length === 0) { sqData[mode] = { questions: [], type }; return; }
-    const shuffled = pool.sort(() => Math.random() - 0.5).slice(0, 24);
-    questions = shuffled.map(r => ({ display: Math.round(r * r * r), ans: r, type: 'cbrt' }));
-  }
-
-  sqData[mode] = { questions, type };
-}
-
-function sqRenderGrid() {
-  const mode = sqCurrentMode;
-  if (!sqData[mode]) sqGenData(mode);
-  const { questions, type } = sqData[mode];
-  const grid = document.getElementById('sq-grid');
-  if (!grid) return;
-  const visible = sqAnsVisible;
-
-  if (!questions || questions.length === 0) {
-    grid.innerHTML = `<div class="empty-state"><div class="empty-icon">🔢</div><div class="empty-text">No perfect values in this digit range</div></div>`;
-    return;
-  }
-
-  const maxDisplayLen = Math.max(...questions.map(q => String(q.display).length));
-  const maxAnsLen     = Math.max(...questions.map(q => String(q.ans).length));
-  const maxLen = Math.max(maxDisplayLen, maxAnsLen);
-  const minW   = Math.max(160, maxLen * 18 + 80);
-  const colorMap = { sq: 'var(--sq)', cb: 'var(--mul)', sqrt: 'var(--add)', cbrt: 'var(--div)' };
-  const color = colorMap[type] || 'var(--sq)';
-
-  let html = `<div class="q-grid">`;
-  questions.forEach(q => {
-    const revealed = visible ? 'revealed' : '';
-
-    if (type === 'sq' || type === 'cb') {
-      // Show n-digit number, find its power
-      const supLabel = type === 'sq' ? '²' : '³';
-      html += `
-        <div class="q-card ${revealed}" style="min-width:${minW}px">
-          <div class="q-num" style="font-size:1.3rem">${q.display}</div>
-          <div class="q-op-line">
-            <span class="q-op-sym" style="color:${color};font-size:0.8rem;vertical-align:super">${supLabel}</span>
-            <span class="q-second" style="color:var(--muted);font-size:0.8rem">= ?</span>
-          </div>
-          <div class="q-ans-line">
-            <span class="blank-span q-blank">_ _ _</span>
-            <span class="ans-span q-answer" style="color:${color}">${q.ans}</span>
-          </div>
-        </div>`;
-    } else {
-      // Show the value, find the root
-      const prefix = type === 'sqrt' ? '√' : '∛';
-      html += `
-        <div class="q-card ${revealed}" style="min-width:${minW}px">
-          <div class="q-op-line" style="border-top:none;padding-top:0;justify-content:center;gap:4px">
-            <span style="font-size:1.3rem;color:${color};font-family:var(--font-mono)">${prefix}</span>
-            <span class="q-num" style="font-size:1.15rem">${q.display}</span>
-          </div>
-          <div style="text-align:right;color:var(--muted);font-size:0.8rem;padding:2px 0 3px">= ?</div>
-          <div class="q-ans-line">
-            <span class="blank-span q-blank">_ _ _</span>
-            <span class="ans-span q-answer" style="color:${color}">${q.ans}</span>
-          </div>
-        </div>`;
-    }
-  });
-  html += '</div>';
-  grid.innerHTML = html;
-}
-
-function sqSwitchMode(mode) {
-  sqCurrentMode = mode;
-  sqAnsVisible  = false;
-  const btn = document.getElementById('sq-ans-btn');
-  btn.textContent = '👁 Show Answers';
-  btn.className   = 'tool-btn ans-show';
-
-  document.querySelectorAll('#sq-combo-list .combo-item').forEach(el => {
-    el.classList.toggle('active', el.dataset.sqmode === mode);
-  });
-
-  const { type, digits } = sqParseMode(mode);
-  const titleMap = {
-    sq:   [`${digits}-digit Squares`,    `Find n² for each ${digits}-digit number`],
-    cb:   [`${digits}-digit Cubes`,      `Find n³ for each ${digits}-digit number`],
-    sqrt: [`${digits}-digit Square Root`, `Find √n — perfect squares only`],
-    cbrt: [`${digits}-digit Cube Root`,   `Find ∛n — perfect cubes only`],
-  };
-  document.getElementById('sq-toolbar-title').textContent = titleMap[type][0];
-  document.getElementById('sq-toolbar-sub').textContent   = titleMap[type][1];
-
-  if (!sqData[mode]) sqGenData(mode);
-  sqRenderGrid();
-}
-
-function sqRefresh() {
-  sqGenData(sqCurrentMode);
-  sqRenderGrid();
-}
-
-function sqToggleAns() {
-  sqAnsVisible = !sqAnsVisible;
-  const btn = document.getElementById('sq-ans-btn');
-  btn.textContent = sqAnsVisible ? '🙈 Hide Answers' : '👁 Show Answers';
-  btn.className   = sqAnsVisible ? 'tool-btn ans-hide' : 'tool-btn ans-show';
-  sqRenderGrid();
-}
-
-function sqInit() {
-  sqGenData(sqCurrentMode);
-  // don't render yet — panel is hidden, render on first switchOp call
-  // but pre-load data so first click is instant
-}
-</script>
+<!-- ═══════════════ DRAWERS & MODALS ═══════════════ -->
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="closeAllOverlays()"></div>
+
+<aside class="drawer" id="refDrawer">
+  <div class="drawer-head">
+    <span class="drawer-title">📐 Speed Math Reference</span>
+    <button class="icon-btn only-icon" onclick="closeAllOverlays()">✕</button>
+  </div>
+  <div class="drawer-tabs" id="refDrawerTabs">
+    <button class="pill-btn active" data-rtab="frac" onclick="renderRefDrawerTab('frac')">% ↔ Fraction</button>
+    <button class="pill-btn" data-rtab="succ" onclick="renderRefDrawerTab('succ')">Successive Tricks</button>
+    <button class="pill-btn" data-rtab="sq" onclick="renderRefDrawerTab('sq')">Squares 1–30</button>
+    <button class="pill-btn" data-rtab="cb" onclick="renderRefDrawerTab('cb')">Cubes 1–20</button>
+  </div>
+  <div class="drawer-body" id="refDrawerBody"></div>
+</aside>
+
+<aside class="drawer" id="scratchDrawer">
+  <div class="drawer-head">
+    <span class="drawer-title">📝 Rough Work Scratchpad</span>
+    <button class="icon-btn only-icon" onclick="closeAllOverlays()">✕</button>
+  </div>
+  <div class="drawer-tabs" id="scratchModeTabs" style="justify-content:space-between">
+    <div style="display:flex;gap:5px">
+      <button class="pill-btn active" data-smode="text" onclick="setScratchMode('text')">⌨ Notes</button>
+      <button class="pill-btn" data-smode="draw" onclick="setScratchMode('draw')">✍ Draw Pad</button>
+    </div>
+    <button class="tool-btn" onclick="clearScratch()">🗑 Clear</button>
+  </div>
+  <div class="drawer-body">
+    <div id="scratchTextWrap" style="display:flex;flex-direction:column;flex:1"><textarea id="scratchTextarea" class="scratch-textarea" placeholder="Do rough work here… (auto-saved)"></textarea></div>
+    <div id="scratchDrawWrap" class="scratch-canvas-wrap hidden"><canvas id="scratchCanvas" class="scratch-canvas"></canvas></div>
+  </div>
+</aside>
+
+<div class="modal" id="kbdModal">
+  <div class="drawer-head">
+    <span class="drawer-title">⌨️ Keyboard Shortcuts</span>
+    <button class="icon-btn only-icon" onclick="closeAllOverlays()">✕</button>
+  </div>
+  <div class="drawer-body">
+    <div class="kbd-list">
+      <div class="kbd-row"><span>Refresh current set</span><kbd>R</kbd></div>
+      <div class="kbd-row"><span>Show / Hide answers</span><kbd>A</kbd></div>
+      <div class="kbd-row"><span>Tables / BODMAS Pause</span><kbd>Space</kbd></div>
+      <div class="kbd-row"><span>% MCQ pick 1–4 / Simplify 1–5</span><span><kbd>1</kbd>–<kbd>5</kbd></span></div>
+      <div class="kbd-row"><span>Next question (MCQ/Drill/Vedic)</span><kbd>Enter</kbd></div>
+      <div class="kbd-row"><span>Challenge Review nav</span><span><kbd>←</kbd> <kbd>→</kbd></span></div>
+      <div class="kbd-row"><span>Formula Sheet / Scratchpad</span><span><kbd>F</kbd> / <kbd>N</kbd></span></div>
+      <div class="kbd-row"><span>Close overlays</span><kbd>Esc</kbd></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/app.js"></script>
+<script src="assets/modules/core-ops.js"></script>
+<script src="assets/modules/percent.js"></script>
+<script src="assets/modules/vedic.js"></script>
+<script src="assets/modules/simplify.js"></script>
+<script src="assets/modules/challenge.js"></script>
 </body>
 </html>
